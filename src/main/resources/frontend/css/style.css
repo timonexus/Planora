@@ -1,0 +1,239 @@
+/* ============================= */
+/* Global */
+/* ============================= */
+
+:root {
+    --background: #191919;
+    --surface: #222222;
+    --surface-hover: #2d2d2d;
+
+    --primary: #2d5a96;
+
+    --text: #ffffff;
+    --text-secondary: #aaaaaa;
+
+    --border: #333333;
+
+    --sidebar-width: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: "Segoe UI", sans-serif;
+}
+
+
+/* ============================= */
+/* Application Layout */
+/* ============================= */
+
+.app {
+    display: grid;
+
+    grid-template-columns: var(--sidebar-width) 1fr;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ============================= */
+/* Sidebar */
+/* ============================= */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    background: var(--surface);
+
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-header {
+    padding: 28px 24px;
+}
+
+.sidebar-header h1 {
+    margin: 0;
+
+    font-size: 25px;
+}
+
+.sidebar-header span {
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    padding: 12px;
+}
+
+.navigation-item {
+    width: 100%;
+
+    padding: 13px 16px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background 0.15s ease;
+}
+
+.navigation-item:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.navigation-item.active {
+    background: var(--primary);
+    color: var(--text);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+
+    padding: 20px 24px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* ============================= */
+/* Main Content */
+/* ============================= */
+
+.content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.content-header {
+    padding: 24px 32px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.content-header h2 {
+    margin: 0;
+
+    font-size: 22px;
+}
+
+.content-body {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 32px;
+}
+
+
+/* ============================= */
+/* Welcome Card */
+/* ============================= */
+
+.welcome-card {
+    padding: 28px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.welcome-card h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.welcome-card p {
+    margin: 0;
+
+    color: var(--text-secondary);
+}
+
+.navigation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+}
+
+.navigation-icon {
+    width: 22px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.navigation-label {
+    flex: 1;
+}
+
+.navigation-icon svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.navigation-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 24px;
+}
+
+.navigation-group-title {
+    padding: 8px 12px;
+    color: #888;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}

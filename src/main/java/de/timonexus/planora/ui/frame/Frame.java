@@ -27,10 +27,13 @@ public interface Frame {
     void close();
 
     void add(Component nComponent, String nBorderLayout);
+    void addBrowserComponent(java.awt.Component nComponent);
 
     LayeredPane getLayeredPage();
 
     boolean isMaximized();
     Point getLocation();
     void setLocation(Point nPoint);
+
+    void setCloseHandler(Runnable nCloseHandler);
 }

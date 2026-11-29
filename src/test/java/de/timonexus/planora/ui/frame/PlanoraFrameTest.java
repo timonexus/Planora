@@ -39,8 +39,14 @@ class PlanoraFrameTest {
 
         assertEquals("Planora", this.frame.getTitle());
         assertEquals(new Dimension(1500, 800), this.frame.getSize());
-        assertEquals(JFrame.EXIT_ON_CLOSE, this.frame.getDefaultCloseOperation());
-        assertEquals(Colors.BASE.getColor(), this.frame.getContentPane().getBackground());
+        assertEquals(
+            JFrame.DO_NOTHING_ON_CLOSE,
+            this.frame.getDefaultCloseOperation()
+        );
+        assertEquals(
+            Colors.BASE.getColor(),
+            this.frame.getContentPane().getBackground()
+        );
         assertNotNull(this.frame.getIconImage());
         assertTrue(this.frame.isUndecorated());
         assertEquals(new Color(0, 0, 0, 0), this.frame.getBackground());

@@ -30,7 +30,13 @@ public class PlanoraFrame extends JFrame implements Frame{
         this.setSize(new Dimension(1500 , 800));
         this.setLocationRelativeTo(null);
         this.getContentPane().setBackground(Colors.BASE.getColor());
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                closeHandler.run();
+            }
+        });
         this.setIconImage(Logo.DEFAULT_LOGO.getImageForTaskbar());
 
         this.setUndecorated(true);
@@ -95,6 +101,10 @@ public class PlanoraFrame extends JFrame implements Frame{
     public void add(Component nComponent, String nBorderLayout) {
         super.add((JComponent) nComponent, nBorderLayout);
     }
+    @Override
+    public void addBrowserComponent(java.awt.Component nComponent) {
+        super.add(nComponent, BorderLayout.CENTER);
+    }
 
     @Override
     public boolean isMaximized() {
@@ -121,4 +131,10 @@ public class PlanoraFrame extends JFrame implements Frame{
         }
     }
     
+    private Runnable closeHandler = () -> {};
+
+    @Override
+    public void setCloseHandler(Runnable nCloseHandler) {
+        this.closeHandler = nCloseHandler;
+    }
 }

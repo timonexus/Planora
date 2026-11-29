@@ -15,6 +15,8 @@ schools, clubs and organizations. It brings people, topics and
 activities together in one structured workspace — making
 planning easier, clearer and more efficient.
 
+*Currently changig to a html frontend*
+
 <br/>
 
 [![Java](https://img.shields.io/badge/Java-25-orange?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
