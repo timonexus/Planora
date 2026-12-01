@@ -1,7 +1,7 @@
 class PlanoraApplication {
 
     constructor() {
-        this.pageEntries = PageRegistry.getPages();
+        this.pageGroups = PageRegistry.getGroups();
 
         this.pageManager = new PageManager(
             document.getElementById("page-container")
@@ -16,21 +16,18 @@ class PlanoraApplication {
     }
 
     registerPages() {
-        this.pageEntries.forEach(entry => {
-            if (entry.page !== null) {
+        this.pageGroups.forEach(group => {
+            group.pages.forEach(entry => {
                 this.pageManager.registerPage(
                     entry.name,
                     entry.page
                 );
-            }
+            });
         });
     }
 
     initialize() {
-        this.navigation.initialize(
-            this.pageEntries.filter(entry => entry.page !== null)
-        );
-
+        this.navigation.initialize(this.pageGroups);
         this.openPage("dashboard");
     }
 
@@ -45,5 +42,4 @@ class PlanoraApplication {
 }
 
 const application = new PlanoraApplication();
-
 application.initialize();
