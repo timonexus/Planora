@@ -1,27 +1,25 @@
 package de.timonexus.planora.version2.services;
 
-import de.timonexus.planora.version2.frame.Frame;
-import de.timonexus.planora.version2.services.interfaces.FrameService;
+import de.timonexus.planora.version2.frame.PlanoraFrame;
+import de.timonexus.planora.version2.services.abstract_classes.FrameServiceAbstract;
 
-public class PlanoraFrameService implements FrameService{
+public class PlanoraFrameService extends FrameServiceAbstract{
 
-    public boolean openFrame(){
-        return false;
+    // constructor
+    public PlanoraFrameService(){
+        super(new PlanoraFrame());
     }
-    public boolean closeFrame() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'closeFrame'");
-    }
+
+    @Override
     public boolean minimizeFrame() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'minimizeFrame'");
     }
+
+    @Override
     public boolean maximizeFrame() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'maximizeFrame'");
-    }
-    public Frame getFrame() {
-        return null;
     }
     
 }
