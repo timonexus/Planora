@@ -1,5 +1,7 @@
 package de.timonexus.planora.version2.frame;
 
+import java.awt.Point;
+
 public interface Frame {
 
     default void prepareFrame(){
@@ -12,4 +14,10 @@ public interface Frame {
     boolean closeFrame();
     
     void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition);
+
+    boolean refresh();
+
+    boolean isMaximized();
+    Point getLocation();
+    void setLocation(Point nPoint);
 }

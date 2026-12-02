@@ -3,6 +3,7 @@ package de.timonexus.planora.version2.frame;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Point;
 
 import javax.swing.*;
 
@@ -26,7 +27,6 @@ public class PlanoraFrame extends JFrame implements Frame{
     }
 
     public boolean openFrame(){
-        this.prepareFrame();
         this.setVisible(true);
 
         return this.isVisible();
@@ -42,5 +42,21 @@ public class PlanoraFrame extends JFrame implements Frame{
     public void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition) {
         this.add((JComponent) nFrameComponent, nBorderLayoutPosition);
     }
-    
+
+    public boolean refresh() {
+        this.revalidate();
+        this.repaint();
+
+        return true;
+    }
+
+    public boolean isMaximized() {
+        return this.getExtendedState() == JFrame.MAXIMIZED_BOTH;
+    }
+    public Point getLocation() {
+        return super.getLocation();
+    }
+    public void setLocation(Point nPoint) {
+        super.setLocation(nPoint);
+    }
 }
