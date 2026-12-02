@@ -7,4 +7,6 @@ public interface FrameComponent {
     }
 
     void skinComponent();
+
+    void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition);
 }

@@ -34,7 +34,6 @@ public class PlanoraFrame extends JFrame implements Frame{
 
     public boolean closeFrame(){
         this.dispose();
-
         return true;
     }
 

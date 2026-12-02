@@ -1,9 +1,14 @@
 package de.timonexus.planora.version2.frame.header;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import javax.swing.BorderFactory;
+import javax.swing.JComponent;
+
 import de.timonexus.planora.utils.RoundedPanel;
 import de.timonexus.planora.utils.enums.Colors;
 import de.timonexus.planora.version2.frame.FrameComponent;
@@ -24,8 +29,14 @@ public class FrameHeader extends RoundedPanel implements FrameComponent{
         this.setCornerRadii(10, 10, 0, 0);
         this.setBackground(Colors.BASE.getColor());
         this.setPreferredSize(new Dimension(0, 40));
+        this.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        this.setLayout(new BorderLayout());
 
         addDragListener();
+    }
+
+    public void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition) {
+        this.add((JComponent) nFrameComponent, nBorderLayoutPosition);
     }
 
 
