@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.Point;
 
 import javax.swing.*;
+import javax.swing.border.Border;
 
 import de.timonexus.planora.utils.enums.Colors;
 import de.timonexus.planora.utils.enums.Logo;
@@ -58,4 +59,7 @@ public class PlanoraFrame extends JFrame implements Frame{
     public void setLocation(Point nPoint) {
         super.setLocation(nPoint);
     }
+    public void setBorder(Border nBorder) {
+        this.setBorder(nBorder);
+    };
 }

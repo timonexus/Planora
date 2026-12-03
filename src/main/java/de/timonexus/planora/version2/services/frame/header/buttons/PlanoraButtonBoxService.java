@@ -1,6 +1,10 @@
 package de.timonexus.planora.version2.services.frame.header.buttons;
 
+import java.awt.Dimension;
 import java.awt.Point;
+
+import javax.swing.BorderFactory;
+import javax.swing.border.Border;
 
 import de.timonexus.planora.version2.frame.FrameComponent;
 import de.timonexus.planora.version2.frame.header.buttons.ButtonBox;
@@ -11,9 +15,12 @@ public class PlanoraButtonBoxService implements FrameComponentService{
     // attributes
     private final FrameComponent buttonBox;
 
+    private final FrameComponentService headerService;
+
     // constructor
-    public PlanoraButtonBoxService(){
-        this.buttonBox = new ButtonBox();
+    public PlanoraButtonBoxService(FrameComponentService nHeaderService){
+        this.headerService = nHeaderService;
+        this.buttonBox = new ButtonBox(this);
     }
 
     public boolean refresh() {
@@ -33,6 +40,22 @@ public class PlanoraButtonBoxService implements FrameComponentService{
     }
     public void setFrameLocation(Point nPoint) {
         throw new UnsupportedOperationException("Unimplemented method 'setFrameLocation'");
+    }
+
+    public void setBorder(Border nBorder) {
+        this.buttonBox.setBorder(nBorder);
+    }
+
+    public void executeHoverAction() {
+        this.buttonBox.setSize(new Dimension(80, 0));
+        this.buttonBox.activateBorder(1);
+        this.headerService.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
+    }
+
+    public void removeHoverEffect(){
+        this.buttonBox.setSize(new Dimension(50, 0));
+        this.buttonBox.activateBorder(0);
+        this.headerService.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
     }
     
 }

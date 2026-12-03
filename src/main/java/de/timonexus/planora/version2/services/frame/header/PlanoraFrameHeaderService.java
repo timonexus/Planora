@@ -3,6 +3,8 @@ package de.timonexus.planora.version2.services.frame.header;
 import java.awt.BorderLayout;
 import java.awt.Point;
 
+import javax.swing.border.Border;
+
 import de.timonexus.planora.version2.frame.FrameComponent;
 import de.timonexus.planora.version2.frame.header.FrameHeader;
 import de.timonexus.planora.version2.services.frame.header.buttons.PlanoraButtonBoxService;
@@ -22,7 +24,7 @@ public class PlanoraFrameHeaderService implements FrameComponentService{
         this.frameService = nFrameService;
         this.frameHeader = new FrameHeader(this);
 
-        this.buttonBoxService = new PlanoraButtonBoxService();
+        this.buttonBoxService = new PlanoraButtonBoxService(this);
     }
 
     public boolean refresh() {
@@ -46,5 +48,12 @@ public class PlanoraFrameHeaderService implements FrameComponentService{
     public void setFrameLocation(Point nPoint){
         this.frameService.setLocation(nPoint);
     }
+
+    public void setBorder(Border nBorder) {
+        this.frameHeader.setBorder(nBorder);
+    };
+
+    public void executeHoverAction() {}
+    public void removeHoverEffect() {}
     
 }
