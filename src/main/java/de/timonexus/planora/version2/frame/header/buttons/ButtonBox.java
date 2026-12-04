@@ -23,7 +23,7 @@ public class ButtonBox extends RoundedPanel implements FrameComponent{
     }
 
     public void skinComponent() {
-        this.setPreferredSize(new Dimension(50, 0));
+        this.setPreferredSize(new Dimension(60, 0));
         this.setRadius(20);
         this.setBackground(Colors.APP_BAR.getColor());
         this.setLayout(new BoxLayout(this, BoxLayout.X_AXIS));

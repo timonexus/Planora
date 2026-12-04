@@ -21,6 +21,7 @@ public class PlanoraButtonBoxService implements FrameComponentService{
 
     private final Button buttonClose;
     private final Button buttonMinimize;
+    private final Button buttonMaximize;
 
     // constructor
     public PlanoraButtonBoxService(FrameComponentService nHeaderService){
@@ -29,14 +30,22 @@ public class PlanoraButtonBoxService implements FrameComponentService{
 
         this.buttonClose = new Button(Colors.APPLE_CLOSE);
         this.buttonMinimize = new Button(Colors.APPLE_MINIMIZE);
+        this.buttonMaximize = new Button(Colors.APPLE_MAXIMIZE);
         this.buttonMinimize.prepareComponent();
+        this.buttonMaximize.prepareComponent();
         this.buttonClose.prepareComponent();
         this.buttonBox.addComponent(this.buttonClose, null);
         this.buttonBox.addComponent(this.buttonMinimize, null);
+        this.buttonBox.addComponent(this.buttonMaximize, null);
     }
 
     public boolean refresh() {
-        throw new UnsupportedOperationException("Unimplemented method 'refresh'");
+        this.buttonClose.refresh();
+        this.buttonMaximize.refresh();
+        this.buttonMinimize.refresh();
+
+        this.buttonBox.refresh();
+        return true;
     }
 
     public FrameComponent getFrameComponent() {
@@ -62,12 +71,14 @@ public class PlanoraButtonBoxService implements FrameComponentService{
         this.buttonBox.setSize(new Dimension(80, 0));
         this.buttonBox.activateBorder(1);
         this.headerService.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
+        this.refresh();
     }
 
     public void removeHoverEffect(){
-        this.buttonBox.setSize(new Dimension(50, 0));
+        this.buttonBox.setSize(new Dimension(60, 0));
         this.buttonBox.activateBorder(0);
         this.headerService.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        this.refresh();
     }
     
 }
