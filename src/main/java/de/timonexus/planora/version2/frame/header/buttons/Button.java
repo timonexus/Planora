@@ -58,6 +58,7 @@ public class Button extends JPanel implements FrameComponent{
     @Override
     public void refresh() {
         this.revalidate();
+        this.doLayout();
         this.repaint();
     }
     
