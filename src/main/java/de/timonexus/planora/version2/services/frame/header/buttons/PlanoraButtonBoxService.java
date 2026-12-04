@@ -26,6 +26,7 @@ public class PlanoraButtonBoxService implements FrameComponentService{
     public PlanoraButtonBoxService(FrameComponentService nHeaderService){
         this.headerService = nHeaderService;
         this.buttonBox = new ButtonBox(this);
+        
         this.buttonClose = new Button(Colors.APPLE_CLOSE);
         this.buttonMinimize = new Button(Colors.APPLE_MINIMIZE);
         this.buttonMinimize.prepareComponent();

@@ -1,6 +1,7 @@
 package de.timonexus.planora.version2.frame.header.buttons;
 
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 
 import de.timonexus.planora.utils.RoundedPanel;
@@ -23,6 +24,7 @@ public class Button extends RoundedPanel implements FrameComponent{
         this.setMaximumSize(new Dimension(10, 10));
         this.setRadius(200);
         this.setBackground(this.backgroundColor);
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
 
     @Override
