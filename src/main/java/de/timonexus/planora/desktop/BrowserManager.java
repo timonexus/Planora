@@ -7,8 +7,6 @@ import java.net.URL;
 import org.cef.CefApp;
 import org.cef.CefClient;
 import org.cef.browser.CefBrowser;
-import org.cef.browser.CefMessageRouter;
-import org.cef.handler.CefMessageRouterHandlerAdapter;
 
 import de.timonexus.planora.desktop.bridge.JavaScriptBridge;
 import me.friwi.jcefmaven.CefAppBuilder;
