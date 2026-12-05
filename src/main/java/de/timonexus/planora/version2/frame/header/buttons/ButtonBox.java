@@ -6,6 +6,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 
 import de.timonexus.planora.utils.RoundedPanel;
 import de.timonexus.planora.utils.enums.Colors;
@@ -46,6 +47,10 @@ public class ButtonBox extends RoundedPanel implements FrameComponent{
         component.setAlignmentY(java.awt.Component.CENTER_ALIGNMENT);
 
         this.add(component);
+    }
+
+    @Override
+    public void addLabels(JLabel nLabel) {
     }
 
     public void setSize(Dimension d) {

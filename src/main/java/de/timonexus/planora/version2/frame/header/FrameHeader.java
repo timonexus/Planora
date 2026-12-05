@@ -8,6 +8,7 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.border.Border;
 
 import de.timonexus.planora.utils.RoundedPanel;
@@ -38,6 +39,8 @@ public class FrameHeader extends RoundedPanel implements FrameComponent{
 
     public void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition) {
         this.add((JComponent) nFrameComponent, nBorderLayoutPosition);
+    }
+    public void addLabels(JLabel nLabel) {
     }
 
     public void setSize(Dimension d) {

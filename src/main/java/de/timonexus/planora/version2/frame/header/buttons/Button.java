@@ -1,5 +1,6 @@
 package de.timonexus.planora.version2.frame.header.buttons;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -7,6 +8,8 @@ import java.awt.GridBagLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import de.timonexus.planora.utils.RoundedPanel;
@@ -42,6 +45,7 @@ public class Button extends JPanel implements FrameComponent{
         this.circlePanel.setRadius(200);
         this.circlePanel.setBackground(this.backgroundColor);
         this.circlePanel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        this.circlePanel.setLayout(new BorderLayout());
 
         this.circlePanel.addMouseListener(new MouseAdapter() {
             @Override
@@ -63,8 +67,11 @@ public class Button extends JPanel implements FrameComponent{
     }
 
     public void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addComponent'");
+        this.circlePanel.add((JComponent) nFrameComponent, nBorderLayoutPosition);
+    }
+
+    public void addLabels(JLabel nLabel) {
+        this.circlePanel.add(nLabel, BorderLayout.CENTER);
     }
 
     public void activateBorder(int nThickness) {
@@ -85,6 +92,13 @@ public class Button extends JPanel implements FrameComponent{
 
     public void setButtonService(ButtonService buttonService) {
         this.buttonService = buttonService;
+    }
+
+    public Dimension getSize() {
+        return this.circlePanel.getMaximumSize();
+    }
+    public void removeAll() {
+        this.circlePanel.removeAll();
     }
             
 }
