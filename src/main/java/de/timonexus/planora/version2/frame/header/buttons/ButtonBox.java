@@ -1,10 +1,10 @@
 package de.timonexus.planora.version2.frame.header.buttons;
 
 import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import javax.swing.BoxLayout;
 import javax.swing.JComponent;
 
 import de.timonexus.planora.utils.RoundedPanel;
@@ -26,7 +26,7 @@ public class ButtonBox extends RoundedPanel implements FrameComponent{
         this.setPreferredSize(new Dimension(60, 0));
         this.setRadius(20);
         this.setBackground(Colors.APP_BAR.getColor());
-        this.setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
+        this.setLayout(new GridLayout(1, 0));
 
         this.addMouseListener(new MouseAdapter() {
             @Override
@@ -41,7 +41,11 @@ public class ButtonBox extends RoundedPanel implements FrameComponent{
     }
 
     public void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition) {
-        this.add((JComponent) nFrameComponent);
+        JComponent component = (JComponent) nFrameComponent;
+
+        component.setAlignmentY(java.awt.Component.CENTER_ALIGNMENT);
+
+        this.add(component);
     }
 
     public void setSize(Dimension d) {
@@ -52,6 +56,7 @@ public class ButtonBox extends RoundedPanel implements FrameComponent{
         this.setRoundedBorder(Colors.TEXT_DISABLED.getColor(), nThickness, BorderPlacement.OUTSIDE);
     }
 
+    @Override
     public void refresh() {
         this.revalidate();
         this.repaint();

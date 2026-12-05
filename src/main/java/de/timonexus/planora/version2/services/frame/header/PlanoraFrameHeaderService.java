@@ -24,7 +24,7 @@ public class PlanoraFrameHeaderService implements FrameComponentService{
         this.frameService = nFrameService;
         this.frameHeader = new FrameHeader(this);
 
-        this.buttonBoxService = new PlanoraButtonBoxService(this);
+        this.buttonBoxService = new PlanoraButtonBoxService(this, this.frameService);
     }
 
     public boolean refresh() {
@@ -55,5 +55,9 @@ public class PlanoraFrameHeaderService implements FrameComponentService{
 
     public void executeHoverAction() {}
     public void removeHoverEffect() {}
+
+    public PlanoraButtonBoxService getButtonBoxService(){
+        return this.buttonBoxService;
+    }
     
 }

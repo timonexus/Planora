@@ -25,13 +25,18 @@ public class PlanoraFrameService extends FrameServiceAbstract{
     }
 
     public boolean minimizeFrame() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'minimizeFrame'");
+        this.frame.minimize();
+
+        return true;
     }
 
     public boolean maximizeFrame() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'maximizeFrame'");
+        this.frame.maximize();
+        return true;
+    }
+
+    public FrameComponentService getHeaderService() {
+        return this.frameHeaderService;
     }
     
 }

@@ -62,4 +62,15 @@ public class PlanoraFrame extends JFrame implements Frame{
     public void setBorder(Border nBorder) {
         this.setBorder(nBorder);
     };
+
+    public void minimize() {
+        this.setState(JFrame.ICONIFIED);
+    }
+    public void maximize() {
+        if(this.getExtendedState() == JFrame.NORMAL){
+            this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        }else{
+            this.setExtendedState(JFrame.NORMAL);
+        }
+    }
 }

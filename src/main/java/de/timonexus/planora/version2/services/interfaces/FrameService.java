@@ -21,4 +21,6 @@ public interface FrameService {
     boolean isMaximized();
     Point getLocation();
     void setLocation(Point nPoint);
+
+    FrameComponentService getHeaderService();
 }

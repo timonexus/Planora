@@ -20,4 +20,7 @@ public interface Frame {
     boolean isMaximized();
     Point getLocation();
     void setLocation(Point nPoint);
+
+    void minimize();
+    void maximize();
 }
