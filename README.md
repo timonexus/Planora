@@ -15,7 +15,7 @@ schools, clubs and organizations. It brings people, topics and
 activities together in one structured workspace — making
 planning easier, clearer and more efficient.
 
-*Currently changig to a html frontend*
+*Currently changig to a html, css and js frontend*
 
 <br/>
 
