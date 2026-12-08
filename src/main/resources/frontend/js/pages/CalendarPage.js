@@ -1,19 +1,16 @@
-class CalendarPage extends BasePage {
-
-    constructor() {
-        super(
-            "Kalender",
-            "Behalte deine anstehenden Ausbildungen im Überblick."
-        );
+class CalendarPage extends BasePage{
+    
+    constructor(){
+        super("Kalender", "");
     }
 
     render() {
-        return super.render(`
-            <div class="welcome-card">
-                <h3>Dein Kalender</h3>
-                <p>Hier werden später deine geplanten Ausbildungen angezeigt.</p>
-            </div>
-        `);
-    }
+        const hour = new Date().getHours();
+        this.title = hour < 11 ? "Guten Morgen" : hour < 18 ? "Guten Tag" : "Guten Abend";
+        this.description = new Intl.DateTimeFormat("de-DE", {
+            weekday: "long", day: "numeric", month: "long", year: "numeric"
+        }).format(new Date());
 
+        return super.render();
+    }
 }
