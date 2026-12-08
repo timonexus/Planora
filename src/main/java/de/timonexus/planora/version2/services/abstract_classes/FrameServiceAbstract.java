@@ -20,21 +20,9 @@ public abstract class FrameServiceAbstract implements FrameService{
         return this.frame;
     }
 
-    public boolean openFrame() {
-        return this.frame.openFrame();
-    }
-
-    public boolean closeFrame(){
-        return this.frame.closeFrame();
-    }
-
     public void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition) {
         this.frame.addComponent(nFrameComponent, nBorderLayoutPosition);
         this.frame.refresh();
-    }
-
-    public void prepareFrame() {
-        this.frame.prepareFrame();
     }
 
     public Point getLocation() {

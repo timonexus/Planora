@@ -15,6 +15,7 @@ public class PlanoraApplicationService implements ApplicationService{
     }
 
     public boolean startApplication() {
+        this.frameService.prepareFrame();
         return this.frameService.openFrame();
     }
     

@@ -1,5 +1,6 @@
 package de.timonexus.planora.version2.frame;
 
+import java.awt.Component;
 import java.awt.Point;
 
 public interface Frame {
@@ -14,6 +15,7 @@ public interface Frame {
     boolean closeFrame();
     
     void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition);
+    void addBrowserComponent(Component nBrowserManager);
 
     boolean refresh();
 

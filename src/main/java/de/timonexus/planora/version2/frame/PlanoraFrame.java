@@ -2,6 +2,7 @@ package de.timonexus.planora.version2.frame;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Point;
 
@@ -41,6 +42,9 @@ public class PlanoraFrame extends JFrame implements Frame{
 
     public void addComponent(FrameComponent nFrameComponent, String nBorderLayoutPosition) {
         this.add((JComponent) nFrameComponent, nBorderLayoutPosition);
+    }
+    public void addBrowserComponent(Component nBrowserManager) {
+        this.add(nBrowserManager, BorderLayout.CENTER);
     }
 
     public boolean refresh() {
