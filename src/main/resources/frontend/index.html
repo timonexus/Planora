@@ -4,64 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Planora</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-
     <div class="app">
-
-        <!-- Sidebar -->
         <aside class="sidebar">
-
             <div class="sidebar-header">
-                <h1>Planora</h1>
-                <span>Ausbildungsplanung</span>
+                <div class="brand-mark">
+                    <img src="../logo/LogoPlanora_[2026-11-15].png" alt="Logo">
+                </div>
+                <div>
+                    <h1>Planora</h1>
+                    <span>Ausbildungsplanung</span>
+                </div>
             </div>
 
-            <nav class="sidebar-navigation" id="sidebar-navigation">
-            </nav>
+            <nav class="sidebar-navigation" id="sidebar-navigation"></nav>
 
             <div class="sidebar-footer">
-                <span>Planora Desktop</span>
+                <span>Planora</span>
+                <span class="demo-pill" id="demo-pill">1.0.0-SNAPSHOT</span>
             </div>
-
         </aside>
 
-        <!-- Main Content -->
-        <main class="content">
-
-            <header class="content-header">
-                <h2>Startseite</h2>
-            </header>
-
-            <section class="content-body" id="page-container">
-                <div class="welcome-card">
-                    <h2>Willkommen bei Planora</h2>
-                    <p>Deine Planung. Übersichtlich an einem Ort.</p>
-                </div>
-            </section>
-
-        </main>
-
+        <main class="content" id="page-container"></main>
     </div>
 
-<script src="js/IconManager.js"></script>
-<script src="js/navigation.js"></script>
-
-<script src="js/pages/BasePage.js"></script>
-<script src="js/pages/DashboardPage.js"></script>
-<script src="js/pages/CalendarPage.js"></script>
-
-<script src="js/PageManager.js"></script>
-<script src="js/PageRegistry.js"></script>
-
-<script src="js/app.js"></script>
-<script src="js/bridge.js"></script>
-
+    <div id="toasts" aria-live="polite"></div>
 </body>
+
+    <script src="js/IconManager.js"></script>
+    <script src="js/core/Ui.js"></script>
+
+    <script src="js/navigation.js"></script>
+
+    <script src="js/pages/BasePage.js"></script>
+    <script src="js/pages/DashboardPage.js"></script>
+    <script src="js/pages/CalendarPage.js"></script>
+
+    <script src="js/PageManager.js"></script>
+    <script src="js/PageRegistry.js"></script>
+    <script src="js/app.js"></script>
 
 </html>

@@ -1,33 +1,36 @@
-class BasePage {
+class BasePage{
 
-    constructor(title, description) {
+    constructor(title, description){
         this.title = title;
         this.description = description;
+        this.root = null;
     }
 
-    render(content) {
+    render(content = "", actions = ""){
         return `
             <div class="page">
                 <header class="page-header">
                     <div>
-                        <h2>${this.title}</h2>
-                        <p>${this.description}</p>
+                        <h2>${Ui.esc(this.title)}</h2>
+                        <p id="page-description">${Ui.esc(this.description)}</p>
                     </div>
+                    <div class="page-actions" id="page-actions">${actions}</div>
                 </header>
 
-                <section class="page-content">
+                <section class="page-content" id="page-content">
                     ${content}
                 </section>
             </div>
-        `;
+        `
     }
 
-    onEnter() {
-        // Wird aufgerufen, wenn die Page geöffnet wird.
+    onEnter(root) {
+        this.root = root;
+        this.content = root.querySelector("#page-content");
+        this.actions = root.querySelector("#page-actions");
     }
 
     onLeave() {
-        // Wird aufgerufen, wenn die Page verlassen wird.
+        this.root = null;
     }
-
 }
