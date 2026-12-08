@@ -1,5 +1,8 @@
 @import url(colors.css);
 
+@import url(components/pages.css);
+@import url(DataTable.css);
+
 * {
     box-sizing: border-box;
     scrollbar-width: thin;
@@ -63,6 +66,7 @@ h1, h2, h3, h4, p {
     align-items: center; 
     gap: 12px; 
     padding: 0px 10px 22px; 
+    padding-top: 10px;
 }
 
 .brand-mark, img {
@@ -138,16 +142,12 @@ h1, h2, h3, h4, p {
 .navigation-icon svg{
     width: 20px;
     height: 20px;
-}
-
-svg{
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-
 
 .sidebar-footer { 
     padding: 12px 12px 0; 
@@ -166,3 +166,9 @@ svg{
     font-weight: 600; 
     font-size: 11px; 
 }
+
+.content { flex: 1; min-width: 0; overflow-y: auto; }
+.content-body { padding: 34px 44px 64px; max-width: 1280px; margin: 0 auto; }
+
+.page { animation: page-in 0.28s var(--ease) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

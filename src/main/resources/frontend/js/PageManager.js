@@ -13,12 +13,6 @@ class PageManager{
     showPage(name){
         const page = this.pages.get(name);
 
-        console.log("Page-Name:", name);
-        console.log("Page-Objekt:", page);
-        console.log("Konstruktor:", page?.constructor?.name);
-        console.log("Render-Typ:", typeof page?.render);
-        console.log("Page-Registry:", this.pages);
-
         if(!page){
             console.error("Page nicht gefunden: " + name);
             return;

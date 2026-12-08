@@ -1,12 +1,13 @@
-class BasePage{
+class BasePage {
 
-    constructor(title, description){
+    constructor(title, description) {
         this.title = title;
         this.description = description;
         this.root = null;
     }
 
-    render(content = "", actions = ""){
+    // Shell of every page: header (title, description, actions) and a content area.
+    render(content = "", actions = "") {
         return `
             <div class="page">
                 <header class="page-header">
@@ -21,7 +22,7 @@ class BasePage{
                     ${content}
                 </section>
             </div>
-        `
+        `;
     }
 
     onEnter(root) {
@@ -33,4 +34,38 @@ class BasePage{
     onLeave() {
         this.root = null;
     }
+
+    // false as soon as the user has navigated somewhere else
+    alive() {
+        return this.root !== null && this.root.isConnected;
+    }
+
+    showLoading() {
+        this.content.innerHTML = `<div class="loading"><div class="spinner"></div></div>`;
+    }
+
+    showError(error) {
+        if (!this.alive()) {
+            return;
+        }
+
+        this.content.innerHTML = `
+            <div class="card">
+                <div class="empty">
+                    <div class="empty-icon">${IconManager.getIcon("alert")}</div>
+                    <h3>Daten konnten nicht geladen werden</h3>
+                    <p>${Ui.esc(Ui.errorMessage(error))}</p>
+                    <button class="btn btn-ghost" data-role="retry">Erneut versuchen</button>
+                </div>
+            </div>
+        `;
+
+        this.content.querySelector('[data-role="retry"]')
+            .addEventListener("click", () => this.load());
+    }
+
+    async load() {
+        // implemented by the pages
+    }
+
 }

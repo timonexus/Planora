@@ -30,6 +30,7 @@ public class FrameHeader extends RoundedPanel implements FrameComponent{
     public void skinComponent(){
         this.setCornerRadii(10, 10, 0, 0);
         this.setBackground(Colors.BASE.getColor());
+        this.setSideBorder(Colors.CARDS.getColor(), 1, Side.BOTTOM);
         this.setPreferredSize(new Dimension(0, 40));
         this.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         this.setLayout(new BorderLayout());
