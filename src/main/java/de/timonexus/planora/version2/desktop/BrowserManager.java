@@ -12,9 +12,11 @@ import org.cef.browser.CefFrame;
 import org.cef.callback.CefContextMenuParams;
 import org.cef.callback.CefMenuModel;
 import org.cef.handler.CefContextMenuHandlerAdapter;
+
+import de.timonexus.planora.version2.desktop.bridge.JavaScriptBridge;
+
 import org.cef.CefSettings;
 
-import de.timonexus.planora.desktop.bridge.JavaScriptBridge;
 import me.friwi.jcefmaven.CefAppBuilder;
 import me.friwi.jcefmaven.MavenCefAppHandlerAdapter;
 

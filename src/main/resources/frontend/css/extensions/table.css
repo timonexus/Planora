@@ -1,0 +1,163 @@
+@import url(../colors.css);
+
+#table-host{
+    display: flex;
+    justify-content: center;
+    padding-top: 30px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+
+    margin: 0 20px;
+
+    color: #E0E0E0;
+    text-align: left;
+
+    border: 1px solid #2D2D2D;
+}
+
+.data-table th,
+.data-table td {
+    padding: 16px;
+    border-bottom: 1px solid #383838;
+}
+
+.data-table thead {
+    background: #272727;
+}
+
+.data-table th {
+    color: #A0A0A0;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.data-table td {
+    font-size: 14px;
+}
+
+.data-table tbody tr {
+    transition: background 150ms ease;
+
+    cursor: pointer;
+}
+
+.data-table tbody tr:hover {
+    background: #2D2D2D;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.checkbox-column {
+    width: 45px;
+    min-width: 45px;
+    padding: 0 !important;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.custom-checkbox {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.custom-checkbox input {
+    display: none;
+}
+
+.checkmark {
+    width: 17px;
+    height: 17px;
+
+    border: 1.5px solid #6C6C6C;
+    border-radius: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 150ms ease;
+}
+
+/* Aktivierter Zustand */
+.custom-checkbox input:checked + .checkmark {
+    background: #BB86FC;
+    border-color: #BB86FC;
+}
+
+/* Häkchen */
+.custom-checkbox input:checked + .checkmark::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+
+    border: solid #121212;
+    border-width: 0 2px 2px 0;
+
+    transform: rotate(45deg);
+    margin-top: -2px;
+}
+
+/* Hover */
+.custom-checkbox:hover .checkmark {
+    border-color: #BB86FC;
+}
+
+/* Tastaturfokus */
+.custom-checkbox input:focus-visible + .checkmark {
+    outline: 2px solid #BB86FC;
+    outline-offset: 3px;
+}
+
+.time_ground{
+    width: 80px;
+    height: 30px;
+
+    border-radius: 20px;
+    background: var(--card);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.time_ground_svg{
+    height: 100%;
+    aspect-ratio: 1/1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.time_ground_svg svg{
+    fill: var(--text-secondary);
+
+    width: 16px;
+    height: 16px;
+}
+
+.time_ground_text{
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-secondary);
+    text-align: center;
+}

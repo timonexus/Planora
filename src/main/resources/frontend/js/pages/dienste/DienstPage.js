@@ -91,10 +91,38 @@ class DienstPage extends BasePage {
             </div>
 
             <!-- Tabelle -->
-            <div id="table-host"></div>
+            <div id="table-host">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-column">
+                                <label class="custom-checkbox">
+                                    <input type="checkbox" id="select-all">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </th>
+                            <th>Datum</th>
+                            <th>Kleine</th>
+                            <th>Große</th>
+                            <th>Betreueranzahl</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="table-body">
+                        <!-- JavaScript fügt hier Zeilen ein -->
+                    </tbody>
+                </table>
+            </div>
         `;
 
+    this.table = new DataTable(
+        this.content.querySelector("#table-body")
+    );
+
+    this.table.initialize();
+
         this.initializeEventListeners();
+
         this.cleanSearchfield = new CleanSearchfield(this.content);
         this.cleanSearchfield.initialize();
     }

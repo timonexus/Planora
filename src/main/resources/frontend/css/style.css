@@ -1,7 +1,6 @@
 @import url(colors.css);
 
 @import url(components/pages.css);
-@import url(DataTable.css);
 
 * {
     box-sizing: border-box;

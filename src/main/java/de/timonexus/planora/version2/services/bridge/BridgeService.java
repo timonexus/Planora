@@ -19,11 +19,19 @@ public class BridgeService {
         registerRequest("system.ping", data -> "pong");
     }
 
-    public void registerRequest(String action, BridgeHandler handler){
-        if(action == null || action.isBlank()) throw new IllegalArgumentException("Action must not be empty");
-        if(handler == null) throw new IllegalArgumentException("Request handler must not be null.");
-        if(this.requestHandlers.putIfAbsent(action, handler) != null) throw new IllegalArgumentException("Action is already registered: " + action);
-    }
+public void registerRequest(String action, BridgeHandler handler){
+
+    if(action == null || action.isBlank())
+        throw new IllegalArgumentException("Action must not be empty");
+
+    if(handler == null)
+        throw new IllegalArgumentException("Request handler must not be null.");
+
+    if(this.requestHandlers.putIfAbsent(action, handler) != null)
+        throw new IllegalArgumentException("Action is already registered: " + action);
+
+    System.out.println("[BridgeService] Registered action: " + action);
+}
 
     @SuppressWarnings("unchecked")
     public String handleRequest(String nRequest){
