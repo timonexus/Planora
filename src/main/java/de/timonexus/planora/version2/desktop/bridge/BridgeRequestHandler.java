@@ -8,6 +8,7 @@ import org.cef.browser.CefFrame;
 import org.cef.callback.CefQueryCallback;
 import org.cef.handler.CefMessageRouterHandlerAdapter;
 
+import de.timonexus.planora.database.Database;
 import de.timonexus.planora.version2.services.bridge.BridgeService;
 
 public class BridgeRequestHandler extends CefMessageRouterHandlerAdapter{
@@ -25,16 +26,40 @@ public class BridgeRequestHandler extends CefMessageRouterHandlerAdapter{
         this.bridgeService = nBridgeService;
     }
 
-    @Override 
-    public boolean onQuery(CefBrowser nBrowser, CefFrame nFrame, long nQueryId, String nRequest, boolean nPersistent, CefQueryCallback nCallback){
-        if(!nFrame.isMain()) return false;
+    @Override
+    public boolean onQuery(
+        CefBrowser nBrowser,
+        CefFrame nFrame,
+        long nQueryId,
+        String nRequest,
+        boolean nPersistent,
+        CefQueryCallback nCallback
+    ) {
+        if (!nFrame.isMain()) {
+            return false;
+        }
 
         this.executor.execute(() -> {
-            try{
-                nCallback.success(this.bridgeService.handleRequest(nRequest));
-            }catch (Exception e){
+            Thread thread = Thread.currentThread();
+
+            ClassLoader originalClassLoader =
+                thread.getContextClassLoader();
+
+            try {
+                thread.setContextClassLoader(
+                    Database.class.getClassLoader()
+                );
+
+                nCallback.success(
+                    this.bridgeService.handleRequest(nRequest)
+                );
+
+            } catch (Exception e) {
                 e.printStackTrace();
                 nCallback.failure(500, "Internal error");
+
+            } finally {
+                thread.setContextClassLoader(originalClassLoader);
             }
         });
 

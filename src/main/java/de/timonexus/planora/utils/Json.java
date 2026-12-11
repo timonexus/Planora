@@ -218,6 +218,56 @@ public final class Json {
         }
     }
 
+    private static void writeObject(StringBuilder builder, Object value) {
+        builder.append('{');
+
+        Method[] methods = value.getClass().getMethods();
+
+        boolean first = true;
+
+        for (Method method : methods) {
+
+            if (method.getParameterCount() != 0) {
+                continue;
+            }
+
+            if (method.getDeclaringClass() == Object.class) {
+                continue;
+            }
+
+            String methodName = method.getName();
+
+            if (!methodName.startsWith("get") || methodName.equals("getClass")) {
+                continue;
+            }
+
+            String propertyName = Character.toLowerCase(methodName.charAt(3))
+                    + methodName.substring(4);
+
+            try {
+                Object propertyValue = method.invoke(value);
+
+                if (!first) {
+                    builder.append(',');
+                }
+
+                first = false;
+
+                writeString(builder, propertyName);
+                builder.append(':');
+
+                write(builder, propertyValue);
+
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(
+                        "Cannot read property " + propertyName, e
+                );
+            }
+        }
+
+        builder.append('}');
+    }
+
     private Number readNumber() {
         int start = this.position;
         boolean decimal = false;
@@ -371,7 +421,7 @@ public final class Json {
 
             builder.append('}');
         } else {
-            writeString(builder, value.toString());
+            writeObject(builder, value);
         }
     }
 

@@ -115,11 +115,24 @@ class DienstPage extends BasePage {
             </div>
         `;
 
-    this.table = new DataTable(
-        this.content.querySelector("#table-body")
-    );
+        this.table = new DataTable(
+            this.content.querySelector("#table-body"),
+            this.content.querySelector("#select-all")
+        );
 
-    this.table.initialize();
+        this.table.initialize()
+            .then(() => {
+
+                // Originaldaten der Tabelle speichern
+                this.dienste = [...this.table.data];
+
+                // Filter und Suche anwenden
+                this.update();
+
+            })
+            .catch(error => {
+                console.error("Fehler beim Laden der Dienste:", error);
+            });
 
         this.initializeEventListeners();
 
@@ -191,11 +204,153 @@ class DienstPage extends BasePage {
     // Aktualisierung
     // --------------------------------------------------
 
+// --------------------------------------------------
+// Aktualisierung
+// --------------------------------------------------
+
+
+
     update() {
 
-        // Hier kommt später die Filter- und Suchlogik hinein.
-        // Anschließend wird die Tabelle mit den gefilterten
-        // Diensten aktualisiert.
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        // 1. Originaldaten filtern
+        let filteredDienste = this.dienste.filter(dienst => {
+
+            const dienstDate = this.parseDate(dienst.date);
+
+            if (this.filter === "upcoming") {
+                return dienstDate !== null && dienstDate >= today;
+            }
+
+            if (this.filter === "past") {
+                return dienstDate !== null && dienstDate < today;
+            }
+
+            return true;
+        });
+
+
+        // 2. Suchbegriff anwenden
+        if (this.search !== "") {
+
+            filteredDienste = filteredDienste.filter(dienst => {
+
+                const searchableValues = [
+                    dienst.date,
+                    dienst.uhrzeit_kleine,
+                    dienst.uhrzeit_große,
+                    dienst.anzahlBetreuer
+                ];
+
+                return searchableValues.some(value =>
+                    String(value ?? "")
+                        .toLowerCase()
+                        .includes(this.search)
+                );
+
+            });
+
+        }
+
+
+        // 3. Nach Datum sortieren
+        filteredDienste.sort((a, b) => {
+
+            const dateA = this.parseDate(a.date);
+            const dateB = this.parseDate(b.date);
+
+            // Datensätze ohne gültiges Datum ans Ende
+            if (!dateA && !dateB) return 0;
+            if (!dateA) return 1;
+            if (!dateB) return -1;
+
+            const difference = dateA.getTime() - dateB.getTime();
+
+            // Kommende: nächster Termin zuerst
+            if (this.filter === "upcoming") {
+                return difference;
+            }
+
+            // Vergangene: letzter vergangener Termin zuerst
+            // Alle: neueste Termine zuerst
+            return -difference;
+
+        });
+
+
+        // 4. Tabelle aktualisieren
+        this.table.data = filteredDienste;
+        this.table.render();
+
+    }
+
+
+
+// --------------------------------------------------
+// Datum verarbeiten
+// --------------------------------------------------
+
+    parseDate(dateValue) {
+
+        if (!dateValue) {
+            return null;
+        }
+
+        // Bereits vorhandenes Date-Objekt
+        if (dateValue instanceof Date) {
+
+            if (isNaN(dateValue.getTime())) {
+                return null;
+            }
+
+            const date = new Date(dateValue);
+            date.setHours(0, 0, 0, 0);
+
+            return date;
+
+        }
+
+
+        const value = String(dateValue).trim();
+
+        let date;
+
+
+        // Format: DD.MM.YYYY
+        if (/^\d{2}\.\d{2}\.\d{4}$/.test(value)) {
+
+            const [day, month, year] = value.split(".").map(Number);
+
+            date = new Date(year, month - 1, day);
+
+        }
+
+        // Format: YYYY-MM-DD
+        else if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+
+            const [year, month, day] = value.split("-").map(Number);
+
+            date = new Date(year, month - 1, day);
+
+        }
+
+        // Andere unterstützte Datumsformate
+        else {
+
+            date = new Date(value);
+
+        }
+
+
+        if (isNaN(date.getTime())) {
+            return null;
+        }
+
+        date.setHours(0, 0, 0, 0);
+
+        return date;
 
     }
 

@@ -90,8 +90,12 @@ public class BrowserManager {
         // Initialize Chromium
         this.cefApp = builder.build();
 
+
+
         // Create browser client
         this.cefClient = this.cefApp.createClient();
+
+
 
         // Hide the browser context menu (Back, Reload, Inspect ...) except in text fields
         this.cefClient.addContextMenuHandler(new CefContextMenuHandlerAdapter() {

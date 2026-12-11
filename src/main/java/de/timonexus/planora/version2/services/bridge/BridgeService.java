@@ -30,7 +30,6 @@ public void registerRequest(String action, BridgeHandler handler){
     if(this.requestHandlers.putIfAbsent(action, handler) != null)
         throw new IllegalArgumentException("Action is already registered: " + action);
 
-    System.out.println("[BridgeService] Registered action: " + action);
 }
 
     @SuppressWarnings("unchecked")
@@ -85,13 +84,16 @@ public void registerRequest(String action, BridgeHandler handler){
         }
     }
 
-    private String success(Object data){
+    private String success(Object data) {
+
         Map<String, Object> response = new LinkedHashMap<>();
 
-        response.put("succes", true);
+        response.put("success", true);
         response.put("data", data);
 
-        return Json.stringify(response);
+        String json = Json.stringify(response);
+
+        return json;
     }
 
     private String error(String nCode, String nMessage){

@@ -6,6 +6,9 @@ class Api {
 
     static call(action, data = {}) {
 
+console.log("[Api] Demo-Modus:", Api.isDemo());
+console.log("[Api] Aktion:", action);
+
         if (Api.isDemo()) {
             return MockBackend.handle(action, data);
         }
@@ -16,14 +19,20 @@ class Api {
                 persistent: false,
 
                 onSuccess(response) {
-                    let result;
 
-                    try {
-                        result = JSON.parse(response);
-                    } catch (error) {
-                        reject(new Error("Ungültige Antwort von Java."));
-                        return;
-                    }
+
+    console.log("[Api] Raw response:", response);
+
+    let result;
+
+    try {
+        result = JSON.parse(response);
+    } catch (error) {
+        reject(new Error("Ungültige Antwort von Java."));
+        return;
+    }
+
+    console.log("[Api] Parsed response:", result);
 
                     if (result.success) {
                         resolve(result.data);

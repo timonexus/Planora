@@ -161,3 +161,33 @@
     color: var(--text-secondary);
     text-align: center;
 }
+
+.data-table tbody tr:hover {
+    background-color: #292929;
+}
+
+.data-table tbody tr.selected {
+    background-color: var(--primary-soft);
+}
+
+.data-table tbody tr.selected:hover {
+    background-color: var(--primary-line);
+}
+
+.date-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.date-main {
+    color: #E0E0E0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.date-relative {
+    color: #808080;
+    font-size: 11px;
+    font-weight: 400;
+}

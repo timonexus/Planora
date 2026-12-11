@@ -30,16 +30,8 @@ public class BridgeRequestHandler extends CefMessageRouterHandlerAdapter {
             return false;
         }
 
-        System.out.println("[BridgeHandler] Request received.");
-
         String response = this.bridgeService.handleRequest(request);
-
-        System.out.println("[BridgeHandler] Response: " + response);
-
         callback.success(response);
-
-        System.out.println("[BridgeHandler] Response sent.");
-
         return true;
     }
 }
