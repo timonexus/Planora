@@ -5,6 +5,13 @@
 */
 @import url(parts/sidebar.css);
 
+/*
+    EXTENSION
+*/
+@import url(extensions/pageHeader.css);
+@import url(extensions/toolbar.css);
+@import url(extensions/table.css);
+
 * {
     box-sizing: border-box;
     scrollbar-width: thin;

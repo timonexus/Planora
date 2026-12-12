@@ -158,6 +158,10 @@
     color: white;
 }
 
+.sidebar_navigation_page:active { 
+    transform: scale(0.97); 
+}
+
 /*
     FOOTER
 */

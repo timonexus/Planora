@@ -1,6 +1,7 @@
 class Navigation {
 
-    constructor() {
+    constructor(pageLoader) {
+        this.pageLoader = pageLoader;
         this.groups = [];
         this.navigationContainer = document.getElementById("sidebar_navigation");
 
@@ -56,6 +57,7 @@ class Navigation {
             if (!page) return;
 
             this.setActivePage(page);
+            this.pageLoader.loadPage(page.dataset.page);
 
         });
 
@@ -78,8 +80,9 @@ class Navigation {
         }
 
         this.setActivePage(defaultPage);
+        this.pageLoader.loadPage(pageName);
     }
-
+    
     getGroups() {
         return this.groups;
     }

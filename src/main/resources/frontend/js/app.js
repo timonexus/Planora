@@ -1,8 +1,13 @@
 class App{
 
     constructor() {
-        this.navigation = new Navigation();
+
+        this.pageLoader = new PageLoader();
+        this.navigation = new Navigation(this.pageLoader);
+
     }
 }
 
-const app = new App();
+document.addEventListener("DOMContentLoaded", () => {
+    window.app = new App();
+});
