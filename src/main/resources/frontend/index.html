@@ -4,8 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planora</title>
+    <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-    
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar_header">
+                <div class="brand_mark">
+                    <img src="../logo/LogoPlanora_[2026-11-15].png" alt="Logo">
+                </div>
+                <div class="sidebar_header_text">
+                    <h1>Planora</h1>
+                    <span>Ausbildungsplanung</span>
+                </div>
+            </div>
+
+            <nav class="sidebar_navigation" id="sidebar_navigation">
+            </nav>
+
+            <div class="sidebar_footer">
+                <span class="appVersion" id="appVersion">1.0.0-SNAPSHOT</span>
+            </div>
+        </aside>
+
+        <main class="content" id="page-container"></main>
+    </div>
 </body>
+
+<script src="js/pages/DashboardPage.js"></script>
+<script src="js/pages/KalendarPage.js"></script>
+
+<script src="js/pages/pageRegistry.js"></script>
+<script src="js/sidebar/navigation.js"></script>
+<script src="js/app.js"></script>
 </html>

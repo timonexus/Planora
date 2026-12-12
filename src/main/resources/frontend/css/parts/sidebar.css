@@ -1,0 +1,148 @@
+@import url("../utils/colors.css");
+
+
+.sidebar {
+    box-sizing: border-box;
+    flex: 0 0 248px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 5px 14px 16px;
+
+    background: var(--base);
+    border-right: 1px solid var(--line);
+}
+
+
+.sidebar_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 10px 22px;
+}
+
+
+.brand-mark, img {
+    width: 38px;
+    height: 38px;
+    flex: none;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: var(--radius);
+    overflow: hidden;
+
+    object-fit: contain;
+}
+
+
+.sidebar_header_text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+
+.sidebar_header h1 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 15px;
+
+    color: var(--text);
+
+}
+
+
+.sidebar_header span {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 15px;
+}
+
+/*
+    NAVIGATION
+*/
+.sidebar_navigation {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 10px;
+}
+
+.sidebar_navigation_group {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* GROUPS */
+.sidebar_navigation_group_title {
+    width: 90%;
+
+    border-bottom: 1px solid var(--line);
+    color:  var(--text-secondary);
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+}
+
+/* NAVIGATION ELEMENT */
+.sidebar_navigation_group_pages {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.sidebar_navigation_page {
+    width: 90%;
+
+    padding: 5px 20px;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.sidebar_navigation_page:hover {
+    background: var(--raised);
+}
+
+/*
+    FOOTER
+*/
+.sidebar_footer {
+    width: 100%;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.appVersion {
+    background: var(--card);
+    border-radius: 20px;
+
+    padding: 5px 5px;
+
+    font-size: 10px;
+}

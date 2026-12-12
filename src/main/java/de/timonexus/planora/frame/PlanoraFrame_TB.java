@@ -43,7 +43,7 @@ public class PlanoraFrame_TB extends JFrame implements Frame_TB{
     public void skinBasePanel(){
         this.basePanel.setBackground(Colors.BASE.getColor());
         this.basePanel.setRoundedBorder(Colors.TEXT_DISABLED.getColor(), 1, BorderPlacement.OUTSIDE);
-        this.basePanel.setBorder(new EmptyBorder(1, 1, 1, 1));
+        this.basePanel.setBorder(new EmptyBorder(1, 3, 3, 3));
         this.basePanel.setRadius(10);
         this.basePanel.setLayout(new BorderLayout());
         super.add(this.basePanel, BorderLayout.CENTER);
