@@ -23,7 +23,7 @@ public class PlanoraFrameHeaderService_TB implements UIComponentService_TB{
         this.frameService = nFrameService;
         this.frameHeader = new PlanoraFrameHeader_TB(this);
 
-        this.frameHeaderButtonBoxService = new PlanoraFrameHeaderBBService_TB(this);
+        this.frameHeaderButtonBoxService = new PlanoraFrameHeaderBBService_TB(this, nFrameService);
     }
 
     public boolean frameIsMaximized(){
