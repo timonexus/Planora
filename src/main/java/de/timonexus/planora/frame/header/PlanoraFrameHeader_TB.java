@@ -8,6 +8,7 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
+import javax.swing.border.Border;
 
 import de.timonexus.planora.frame.interfaces.UIComponent_TB;
 import de.timonexus.planora.services.frame.header.PlanoraFrameHeaderService_TB;
@@ -37,14 +38,14 @@ public class PlanoraFrameHeader_TB extends RoundedPanel implements UIComponent_T
         addDragListener();
     }
 
-    @Override
     public void addComponent(JComponent nComponent, String nBorderPosition) {
-        super.add(nComponent, nBorderPosition);
+        this.add(nComponent, nBorderPosition);
+        refresh();
     }
 
     public void refresh() {
         this.revalidate();
-        this.refresh();
+        this.repaint();
     }
 
     private void addDragListener(){
@@ -72,6 +73,10 @@ public class PlanoraFrameHeader_TB extends RoundedPanel implements UIComponent_T
                 headerService.setFrameLocation(new Point(location.x + e.getX() - dragPoint.x, location.y + e.getY() - dragPoint.y));
             }
         });
+    }
+
+    public void setBorder(Border nBorder){
+        super.setBorder(nBorder);
     }
     
 }
