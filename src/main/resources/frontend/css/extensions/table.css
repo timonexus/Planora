@@ -1,4 +1,4 @@
-@import url(../colors.css);
+@import url(../utils/colors.css);
 
 #table-host{
     display: flex;
@@ -96,8 +96,8 @@
 
 /* Aktivierter Zustand */
 .custom-checkbox input:checked + .checkmark {
-    background: #BB86FC;
-    border-color: #BB86FC;
+    background: var(--primary);
+    border-color: var(--primary-line);
 }
 
 /* Häkchen */
@@ -115,12 +115,12 @@
 
 /* Hover */
 .custom-checkbox:hover .checkmark {
-    border-color: #BB86FC;
+    border-color: var(--primary);
 }
 
 /* Tastaturfokus */
 .custom-checkbox input:focus-visible + .checkmark {
-    outline: 2px solid #BB86FC;
+    outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
 
@@ -167,11 +167,11 @@
 }
 
 .data-table tbody tr.selected {
-    background-color: var(--primary-soft);
+    background-color: var(--primary);
 }
 
 .data-table tbody tr.selected:hover {
-    background-color: var(--primary-line);
+    background-color: var(--primary);
 }
 
 .date-cell {

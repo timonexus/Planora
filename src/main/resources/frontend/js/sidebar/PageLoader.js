@@ -47,8 +47,6 @@ class PageLoader {
         if (page.onEnter) {
             page.onEnter(this.container);
         }
-
-        console.log(`[PageLoader] Seite '${pageName}' geladen.`);
     }
 
     getCurrentPage() {
