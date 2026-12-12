@@ -178,7 +178,9 @@
     background: var(--card);
     border-radius: 20px;
 
-    padding: 5px 5px;
+    padding: 5px 10px;
+
+    color: var(--text-disabled);
 
     font-size: 10px;
 }
