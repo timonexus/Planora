@@ -7,10 +7,22 @@ import java.awt.Point;
 
 import javax.swing.JComponent;
 import javax.swing.JFrame;
+import javax.swing.border.EmptyBorder;
 
 import de.timonexus.planora.frame.interfaces.Frame_TB;
+import de.timonexus.planora.utils.RoundedPanel;
+import de.timonexus.planora.utils.RoundedPanel.BorderPlacement;
+import de.timonexus.planora.utils.enums.Colors;
 
 public class PlanoraFrame_TB extends JFrame implements Frame_TB{
+
+    // attributes
+    private final RoundedPanel basePanel;
+
+    // constuctor
+    public PlanoraFrame_TB(){
+        this.basePanel = new RoundedPanel();
+    }
 
     public void skinFrame() {
         this.setTitle("Planora");
@@ -23,10 +35,21 @@ public class PlanoraFrame_TB extends JFrame implements Frame_TB{
         this.setBackground(new Color(0, 0, 0, 0));
 
         this.setLayout(new BorderLayout());
+
+        skinBasePanel();
+    }
+
+    public void skinBasePanel(){
+        this.basePanel.setBackground(Colors.BASE.getColor());
+        this.basePanel.setRoundedBorder(Colors.TEXT_DISABLED.getColor(), 1, BorderPlacement.OUTSIDE);
+        this.basePanel.setBorder(new EmptyBorder(1, 1, 1, 1));
+        this.basePanel.setRadius(10);
+        this.basePanel.setLayout(new BorderLayout());
+        super.add(this.basePanel, BorderLayout.CENTER);
     }
 
     public void addComponent(JComponent nComponent, String nBorderPosition) {
-        super.add(nComponent, nBorderPosition);
+        this.basePanel.add(nComponent, nBorderPosition);
     }
 
     public void openFrame() {
