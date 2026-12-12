@@ -13,6 +13,7 @@ import de.timonexus.planora.frame.interfaces.Frame_TB;
 import de.timonexus.planora.utils.RoundedPanel;
 import de.timonexus.planora.utils.RoundedPanel.BorderPlacement;
 import de.timonexus.planora.utils.enums.Colors;
+import de.timonexus.planora.utils.enums.Logo;
 
 public class PlanoraFrame_TB extends JFrame implements Frame_TB{
 
@@ -29,7 +30,7 @@ public class PlanoraFrame_TB extends JFrame implements Frame_TB{
         this.setSize(new Dimension(1500 , 800));
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        //this.setIconImage(Logo.DEFAULT_LOGO.getImageForTaskbar());
+        this.setIconImage(Logo.DEFAULT_LOGO.getImageForTaskbar());
 
         this.setUndecorated(true);
         this.setBackground(new Color(0, 0, 0, 0));
