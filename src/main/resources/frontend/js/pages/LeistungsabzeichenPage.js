@@ -182,6 +182,12 @@ class LeistungsabzeichenPage extends BasePage {
 
         });
 
+        const addButton = this.content.querySelector("#new-duty");
+        addButton.addEventListener("click", event => {
+            console.log("new Dutie")
+            app.formularViewer.open("addLeistungsabzeichen");
+        })
+
     }
 
     update() {
