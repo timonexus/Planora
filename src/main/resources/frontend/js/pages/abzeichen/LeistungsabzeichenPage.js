@@ -68,24 +68,6 @@ class LeistungsabzeichenPage extends BasePage {
                     </div>
 
                 </div>
-
-                <!-- Filter -->
-                <div class="waehler" id="waehler">
-
-                    <div class="waehler_wahlfeld active" data-filter="all">
-                        <p>Alle</p>
-                    </div>
-
-                    <div class="waehler_wahlfeld" data-filter="upcoming">
-                        <p>Kommende</p>
-                    </div>
-
-                    <div class="waehler_wahlfeld" data-filter="past">
-                        <p>Vergangene</p>
-                    </div>
-
-                </div>
-
             </div>
 
             <!-- Tabelle -->
@@ -159,31 +141,6 @@ class LeistungsabzeichenPage extends BasePage {
             searchfield.focus();
 
             this.search = "";
-
-            this.update();
-
-        });
-
-
-        // Filter
-        const selector = this.content.querySelector("#waehler");
-
-        selector.addEventListener("click", event => {
-
-            const selectedOption = event.target.closest("[data-filter]");
-
-            if (!selectedOption) return;
-
-            this.filter = selectedOption.dataset.filter;
-
-            selector.querySelectorAll("[data-filter]").forEach(option => {
-
-                option.classList.toggle(
-                    "active",
-                    option === selectedOption
-                );
-
-            });
 
             this.update();
 
