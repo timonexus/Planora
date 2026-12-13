@@ -19,7 +19,7 @@ public class AbzeichenRepository implements Repository{
             ResultSet resultSet = query.getResultSet();
 
             while (resultSet.next()) {
-                models.add(new Abzeichen(resultSet.getInt("id"), resultSet.getNString("abzeichenName")));
+                models.add(new Abzeichen(resultSet.getInt("id"), resultSet.getString("abzeichenName")));
             }
         } catch (SQLException | IOException e) {
             e.printStackTrace();
@@ -28,7 +28,6 @@ public class AbzeichenRepository implements Repository{
         return models.toArray(new Model[0]);
     }
 
-    @Override
     public int safe(Model nValues) {
         int id = nValues.getId();
         Abzeichen values = (Abzeichen) nValues;

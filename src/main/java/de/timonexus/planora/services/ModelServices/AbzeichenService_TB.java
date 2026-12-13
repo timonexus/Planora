@@ -28,5 +28,9 @@ public class AbzeichenService_TB implements ModelService_TB, Service_TB{
 
         return idResponse(savedId);
     }
+
+    public Object[] loadAll() throws Exception {
+        return this.abzeichenRepository.loadAll();
+    }
     
 }

@@ -127,6 +127,13 @@ class LeistungsabzeichenPage extends BasePage {
 
         this.cleanSearchfield = new CleanSearchfield(this.content);
         this.cleanSearchfield.initialize();
+
+        this.table = new LeistungsabzeichenTable(
+            this.content.querySelector("#table-body"),
+            this.content.querySelector("#select-all")
+        );
+
+        this.table.initialize();
     }
 
     initializeEventListeners() {

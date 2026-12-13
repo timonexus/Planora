@@ -6,6 +6,7 @@ import java.util.Map;
 public interface ModelService_TB {
     
     Object save(Map<String, Object> nData) throws Exception;
+    Object[] loadAll() throws Exception;
 
     default Map<String, Object> idResponse(int nID){
         Map<String, Object> response = new LinkedHashMap<>();

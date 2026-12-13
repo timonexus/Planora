@@ -2,9 +2,8 @@
 class Api {
 
     // ---- Abzeichen
-    static saveAbzeichen(abzeichen) {
-        return Api.call("abzeichen.save", abzeichen);
-    }
+    static saveAbzeichen(abzeichen) { return Api.call("abzeichen.save", abzeichen);}
+    static loadAbzeichen() {return Api.call("abzeichen.loadAll");}
 
     static call(nAction, nData = {}) {
 

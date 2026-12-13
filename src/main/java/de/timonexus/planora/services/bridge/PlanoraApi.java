@@ -14,5 +14,6 @@ public class PlanoraApi {
 
     public void register(BridgeService nBridge){
         nBridge.registerRequest("abzeichen.save", data -> this.abzeichenService.save(data));
+        nBridge.registerRequest("abzeichen.loadAll", data -> this.abzeichenService.loadAll());
     }
 }
