@@ -1,19 +1,24 @@
-class ThemenkategoriePage extends BasePage{
+
+class ThemenkategoriePage extends BasePage {
 
     constructor() {
-
         super(
             "Themenkategorie",
             ""
         );
 
         this.search = "";
-        this.filter = "all";
-        this.themenkategorien = [];
+        this.selectedIds = new Set();
+
         this.cleanSearchfield = null;
+        this.table = null;
+
+        this.themenkategorieSavedListener = null;
     }
 
-    render(){
+
+    render() {
+
         return `
             <div class="pageHeader">
 
@@ -34,7 +39,6 @@ class ThemenkategoriePage extends BasePage{
 
             <div class="toolbar">
 
-                <!-- Suchleiste -->
                 <div class="search">
 
                     <div class="search_icon_container" id="search_iconSearch_container">
@@ -55,19 +59,15 @@ class ThemenkategoriePage extends BasePage{
                     >
 
                     <div class="search_icon_container" id="search_iconClose_container">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             viewBox="0 0 24 24"
-                             height="24px"
-                             width="24px"
-                             fill="#121212">
-                            <path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/>
+                        <svg viewBox="0 0 24 24">
+                            <path d="m6 6 12 12M18 6 6 18"/>
                         </svg>
                     </div>
 
                 </div>
+
             </div>
 
-            <!-- Tabelle -->
             <div id="table-host">
 
                 <table class="data-table">
@@ -89,19 +89,17 @@ class ThemenkategoriePage extends BasePage{
                         </tr>
                     </thead>
 
-                    <tbody id="table-body">
-                    </tbody>
+                    <tbody id="table-body"></tbody>
 
                 </table>
 
             </div>
 
-
             <div id="bulk-action-bar" class="bulk-action-bar" hidden>
 
                 <div class="bulk-action-info">
                     <span id="selected-count">0</span>
-                    <span>Abzeichen ausgewählt</span>
+                    <span>Themenkategorien ausgewählt</span>
                 </div>
 
                 <div class="bulk-action-buttons">
@@ -111,18 +109,25 @@ class ThemenkategoriePage extends BasePage{
                     </button>
 
                     <button id="delete-selected" class="bulk-button bulk-button-danger">
+
                         <svg viewBox="1 1 18 18">
                             <path d="M6.5,17q-0.62,0-1.06-0.44T5,15.5V5.5H4V4H8V3h4V4h4V5.5H15v9.99q0,0.63-0.44,1.07T13.5,17h-7Zm7-11.5h-7v10h7V5.5Z"/>
                         </svg>
+
                         Löschen
+
                     </button>
 
                 </div>
 
             </div>
-
-        `
+        `;
     }
+
+
+    // --------------------------------------------------
+    // INITIALISIERUNG
+    // --------------------------------------------------
 
     onEnter(container) {
 
@@ -132,36 +137,327 @@ class ThemenkategoriePage extends BasePage{
 
         this.cleanSearchfield = new CleanSearchfield(this.content);
         this.cleanSearchfield.initialize();
+
+        this.table = new ThemenkategorieTable(
+            this.content.querySelector("#table-body"),
+            this.content.querySelector("#select-all"),
+
+            (themenkategorie) => {
+
+                window.app.formularViewer.open(
+                    "addThemenkategorie",
+                    this,
+                    themenkategorie
+                );
+
+            }
+        );
+
+        // Änderungen aus dem Formular erkennen
+        this.themenkategorieSavedListener = () => {
+            this.refreshTable();
+        };
+
+        window.addEventListener(
+            "planora:themenkategorie-saved",
+            this.themenkategorieSavedListener
+        );
+
+        this.refreshTable();
     }
+
+
+    // --------------------------------------------------
+    // EVENT LISTENER
+    // --------------------------------------------------
 
     initializeEventListeners() {
 
-        const searchfield = this.content.querySelector("#search_inputfield");
-        const clearButton = this.content.querySelector("#search_iconClose_container");
-        const selectAllCheckbox = this.content.querySelector("#select-all");
-        const tableBody = this.content.querySelector("#table-body");
-        const selectAll = this.content.querySelector("#select-all");
+        const searchfield =
+            this.content.querySelector("#search_inputfield");
+
+        const clearButton =
+            this.content.querySelector("#search_iconClose_container");
+
+        const addButton =
+            this.content.querySelector("#new_themenkategorie");
+
+        const selectAll =
+            this.content.querySelector("#select-all");
+
+        const tableBody =
+            this.content.querySelector("#table-body");
+
+        const clearSelectionButton =
+            this.content.querySelector("#clear-selection");
+
+        const deleteSelectedButton =
+            this.content.querySelector("#delete-selected");
+
 
         // Suche
         searchfield.addEventListener("input", event => {
+
             this.search = event.target.value;
+
             this.update();
+
         });
+
 
         // Suche zurücksetzen
         clearButton.addEventListener("click", () => {
+
             searchfield.value = "";
             this.search = "";
+
             this.update();
+
             searchfield.focus();
+
         });
 
-        const addButton = this.content.querySelector("#new_themenkategorie");
+
+        // Neue Themenkategorie
         addButton.addEventListener("click", () => {
+
             window.app.formularViewer.open(
                 "addThemenkategorie",
                 this
             );
+
         });
+
+
+        // Alle sichtbaren Einträge auswählen
+        selectAll.addEventListener("change", () => {
+
+            const checkboxes =
+                tableBody.querySelectorAll(".row-checkbox");
+
+            checkboxes.forEach(checkbox => {
+
+                const id = Number(checkbox.value);
+
+                if (selectAll.checked) {
+                    this.selectedIds.add(id);
+                } else {
+                    this.selectedIds.delete(id);
+                }
+
+            });
+
+            this.table.setSelectedIds(this.selectedIds);
+
+            this.updateSelection();
+
+        });
+
+
+        // Einzelne Einträge auswählen
+        tableBody.addEventListener("change", event => {
+
+            if (!event.target.matches(".row-checkbox")) return;
+
+            const checkbox = event.target;
+            const id = Number(checkbox.value);
+
+            if (checkbox.checked) {
+                this.selectedIds.add(id);
+            } else {
+                this.selectedIds.delete(id);
+            }
+
+            this.table.setSelectedIds(this.selectedIds);
+
+            this.updateSelection();
+
+        });
+
+
+        // Auswahl aufheben
+        clearSelectionButton.addEventListener("click", () => {
+
+            this.clearSelection();
+
+        });
+
+
+        // Mehrfach löschen
+        deleteSelectedButton.addEventListener("click", () => {
+
+            this.deleteSelected();
+
+        });
+
     }
+
+
+    // --------------------------------------------------
+    // SUCHE UND AKTUALISIERUNG
+    // --------------------------------------------------
+
+    update() {
+
+        if (!this.table) return;
+
+        this.table.setSearch(this.search);
+
+        this.updateSelection();
+
+    }
+
+
+    // --------------------------------------------------
+    // AUSWAHL
+    // --------------------------------------------------
+
+    updateSelectAllCheckbox() {
+
+        const selectAll =
+            this.content.querySelector("#select-all");
+
+        if (!selectAll) return;
+
+        const checkboxes =
+            this.content.querySelectorAll(
+                "#table-body .row-checkbox"
+            );
+
+        const total = checkboxes.length;
+
+        const selected = [...checkboxes].filter(
+            checkbox => checkbox.checked
+        ).length;
+
+        selectAll.disabled = total === 0;
+
+        selectAll.checked =
+            total > 0 && selected === total;
+
+        selectAll.indeterminate =
+            selected > 0 && selected < total;
+
+    }
+
+
+    updateSelection() {
+
+        const count = this.selectedIds.size;
+
+        const actionBar =
+            this.content.querySelector("#bulk-action-bar");
+
+        const countElement =
+            this.content.querySelector("#selected-count");
+
+        if (!actionBar || !countElement) return;
+
+        actionBar.hidden = count === 0;
+
+        countElement.textContent = count;
+
+        this.updateSelectAllCheckbox();
+
+    }
+
+
+    clearSelection() {
+
+        this.selectedIds.clear();
+
+        this.table.setSelectedIds(this.selectedIds);
+
+        this.updateSelection();
+
+    }
+
+
+    // --------------------------------------------------
+    // LÖSCHEN
+    // --------------------------------------------------
+
+    async deleteSelected() {
+
+        const ids = [...this.selectedIds];
+
+        if (ids.length === 0) return;
+
+        const confirmed = confirm(
+            `Möchtest du wirklich ${ids.length} Themenkategorien löschen?`
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            await Promise.all(
+                ids.map(id =>
+                    Api.deleteThemenkategorie({ id })
+                )
+            );
+
+            this.selectedIds.clear();
+
+            await this.refreshTable();
+
+        } catch (error) {
+
+            console.error(
+                "[ThemenkategoriePage] Mehrfachlöschen fehlgeschlagen:",
+                error
+            );
+
+            alert(
+                "Die Themenkategorien konnten möglicherweise nicht vollständig gelöscht werden."
+            );
+
+            await this.refreshTable();
+
+        }
+
+    }
+
+
+    // --------------------------------------------------
+    // DATEN AKTUALISIEREN
+    // --------------------------------------------------
+
+    async refreshTable() {
+
+        if (!this.table) return;
+
+        // Aktuellen Zustand vor dem Neuladen übernehmen
+        this.table.search = this.search;
+        this.table.selectedIds = new Set(this.selectedIds);
+
+        await this.table.initialize();
+
+        this.updateSelection();
+
+    }
+
+
+    // --------------------------------------------------
+    // AUFRÄUMEN
+    // --------------------------------------------------
+
+    onExit() {
+
+        if (this.themenkategorieSavedListener) {
+
+            window.removeEventListener(
+                "planora:themenkategorie-saved",
+                this.themenkategorieSavedListener
+            );
+
+            this.themenkategorieSavedListener = null;
+
+        }
+
+        this.table = null;
+        this.cleanSearchfield = null;
+
+    }
+
 }

@@ -18,11 +18,17 @@ class Api {
     }
 
     // ---- Themenkategorien
+    static loadThemenkategorien() {
+        return Api.call("themenkategorien.loadAll")
+    }
     static saveThemenkategorien(themenkategorien){
         return Api.call("themenkategorien.save", themenkategorien);
     }
     static updateThemenkategorien(themenkategorien){
         return Api.call("themenkategorien.update", themenkategorien);
+    }
+    static deleteThemenkategorie(nId){
+        return Api.call("themenkategorien.delete", nId);
     }
 
     static call(nAction, nData = {}) {

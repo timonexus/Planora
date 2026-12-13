@@ -127,7 +127,7 @@ class AddThemenkategorieFormular extends Formular {
 
             // Tabelle über erfolgreiche Änderung informieren
             window.dispatchEvent(
-                new CustomEvent("planora:abzeichen-saved")
+                new CustomEvent("planora:themenkategorie-saved")
             );
 
             return true;

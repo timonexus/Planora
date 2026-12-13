@@ -39,7 +39,11 @@ class PageLoader {
         }
 
         // Neue Seite rendern
-        this.container.innerHTML = page.render();
+        this.container.innerHTML = `
+            <div class="page-content">
+                ${page.render()}
+            </div>
+        `;
 
         this.currentPage = page;
 

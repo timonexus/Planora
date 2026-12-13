@@ -23,5 +23,7 @@ public class PlanoraApi {
 
         nBridge.registerRequest("themenkategorien.save", data -> this.themenkategorieService.save(data));
         nBridge.registerRequest("themenkategorien.update", data -> this.themenkategorieService.save(data));
+        nBridge.registerRequest("themenkategorien.loadAll", data -> this.themenkategorieService.loadAll());
+        nBridge.registerRequest("themenkategorien.delete", data -> this.themenkategorieService.delete(data));
     }
 }

@@ -19,7 +19,7 @@ public class ThemenkategorienRepository implements Repository{
             ResultSet resultSet = query.getResultSet();
 
             while (resultSet.next()) {
-                models.add(new Themenkategorie(resultSet.getInt("id"), resultSet.getString("abzeichenName")));
+                models.add(new Themenkategorie(resultSet.getInt("id"), resultSet.getString("themenkategorieName")));
             }
         } catch (SQLException | IOException e) {
             e.printStackTrace();
@@ -28,7 +28,6 @@ public class ThemenkategorienRepository implements Repository{
         return models.toArray(new Model[0]);
     }
 
-    @Override
     public int safe(Model nValues) {
         int id = nValues.getId();
         Themenkategorie values = (Themenkategorie) nValues;
@@ -49,10 +48,14 @@ public class ThemenkategorienRepository implements Repository{
         return id;
     }
 
-    @Override
     public void delete(List<Integer> nLineIds) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
+        try {
+            for(int id : nLineIds){
+                this.executeSQL(this.readSqlFile("sql/Themenkategorie/Delete.sql"), id);
+            }
+        } catch (SQLException | IOException e) {
+            e.printStackTrace();
+        }
     }
     
 }

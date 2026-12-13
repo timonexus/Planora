@@ -6,10 +6,20 @@
 ======================================== */
 
 #table-host {
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+
     display: flex;
     justify-content: center;
     padding-top: 30px;
+    padding-bottom: 20px;
     width: 100%;
+
+    overflow-y: auto;
+    overflow-x: auto;
+
+    position: relative;
 }
 
 .data-table {
@@ -31,6 +41,10 @@
 ======================================== */
 
 .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
     background: var(--card);
 }
 
@@ -269,80 +283,4 @@
     fill: var(--text);
 }
 
-
-.bulk-action-bar {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 100;
-
-    min-width: 420px;
-    padding: 14px 18px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-
-    background: var(--app-bar);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-}
-
-.bulk-action-bar[hidden] {
-    display: none;
-}
-
-.bulk-action-info {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    color: var(--text-secondary);
-    font-size: 13px;
-}
-
-#selected-count {
-    color: var(--text);
-    font-weight: 700;
-}
-
-.bulk-action-buttons {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.bulk-button {
-    padding: 9px 13px;
-
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    color: var(--text);
-    background: var(--raised);
-    border: none;
-    border-radius: 8px;
-
-    cursor: pointer;
-    transition: background 150ms ease;
-}
-
-.bulk-button:hover {
-    background: var(--card);
-}
-
-.bulk-button-danger:hover {
-    background: var(--error);
-}
-
-.bulk-button svg {
-    width: 17px;
-    height: 17px;
-    fill: currentColor;
-}
 
