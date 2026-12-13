@@ -12,6 +12,19 @@ class LeistungsabzeichenTable extends Table{
     render() {
         this.container.innerHTML = "";
 
+        if (this.data.length === 0) {
+
+            this.container.innerHTML = `
+                <tr>
+                    <td colspan="4" class="table-empty">
+                        Keine Abzeichen gefunden.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
         this.data.forEach(item => {
             const row = document.createElement("tr");
 

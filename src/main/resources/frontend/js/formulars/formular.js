@@ -19,4 +19,8 @@ class Formular {
     onLeave() {
         this.content = null;
     }
+
+    setBasePage(nBasePage){
+        this.basePage = nBasePage;
+    }
 }

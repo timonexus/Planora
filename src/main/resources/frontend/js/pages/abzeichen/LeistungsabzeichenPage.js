@@ -191,7 +191,7 @@ class LeistungsabzeichenPage extends BasePage {
 
         const addButton = this.content.querySelector("#new-duty");
         addButton.addEventListener("click", event => {
-            app.formularViewer.open("addLeistungsabzeichen");
+            app.formularViewer.open("addLeistungsabzeichen", this);
         })
 
     }

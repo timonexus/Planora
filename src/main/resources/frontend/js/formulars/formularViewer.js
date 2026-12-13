@@ -17,9 +17,11 @@ class FormularViewer {
         this.formulare.set(name, formular);
     }
 
-    open(name) {
+    open(name, nBasePage) {
 
         const formular = this.formulare.get(name);
+
+        formular.setBasePage(nBasePage);
 
         if (!formular) {
             console.warn(`[FormularViewer] Formular '${name}' nicht gefunden.`);

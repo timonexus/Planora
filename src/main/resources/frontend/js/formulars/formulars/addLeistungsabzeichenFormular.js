@@ -53,10 +53,9 @@ class AddLeistungsabzeichenFormular extends Formular {
             return false;
         }
 
-        // Hier kommt später dein API-Aufruf hin.
-        console.log("[Leistungsabzeichen] Speichern:", name);
-
         Api.saveAbzeichen({abzeichenName: name});
+
+        this.basePage.table.initialize();
 
         return true;
     }
