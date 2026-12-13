@@ -14,7 +14,8 @@ class PageRegistry{
                 name: "verwaltung",
                 label: "VERWALTUNG",
                 pages : [
-                    {name: "dienste", label: "Dienste", icon: "dienste", page: new DienstPage()}
+                    {name: "dienste", label: "Dienste", icon: "dienste", page: new DienstPage()},
+                    {name: "ausbildungen", label: "Leistungsabzeichen", icon: "leistungsabzeichen", page: new LeistungsabzeichenPage()}
                 ]
             }
         ]
