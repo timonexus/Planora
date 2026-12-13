@@ -1,17 +1,46 @@
-class DashboardPage extends BasePage{
 
-    constructor(){
-        super("Startseite", "");
+class DashboardPage extends BasePage {
+
+    constructor() {
+        super(
+            "Dienste",
+            "Plane Dienste und erfasse die Anwesenheit deiner Ausbilder."
+        );
+
+        this.search = "";
+        this.filter = "all";
+
+        this.dienste = [];
+
+        this.cleanSearchfield = null;
     }
 
     render() {
-        const hour = new Date().getHours();
-        this.title = hour < 11 ? "Guten Morgen" : hour < 18 ? "Guten Tag" : "Guten Abend";
-        this.description = new Intl.DateTimeFormat("de-DE", {
-            weekday: "long", day: "numeric", month: "long", year: "numeric"
-        }).format(new Date());
 
-        return super.render();
+        return `
+            <h1> Dashboard </h1>
+        `;
     }
-    
+
+    // Wird nach dem Einfügen des HTML aufgerufen
+    onEnter(container) {
+        super.onEnter(container);
+    }
+
+    update() {
+
+        console.log("[DienstPage] Aktualisiere Tabelle");
+
+        // Hier folgen später:
+        // 1. Dienste filtern
+        // 2. Suchbegriff anwenden
+        // 3. Tabelle neu rendern
+
+    }
+
+    onLeave() {
+        super.onLeave();
+        this.cleanSearchfield = null;
+    }
+
 }

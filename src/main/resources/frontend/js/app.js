@@ -1,37 +1,22 @@
-class PlanoraApplication {
+class App{
 
     constructor() {
-        this.groups = PageRegistry.getGroups();
 
-        this.pageManager = new PageManager(document.getElementById("page-container"));
+        this.pageLoader = new PageLoader();
+        this.navigation = new Navigation(this.pageLoader);
 
-        this.navigation = new Navigation(document.getElementById("sidebar-navigation"), pageName => this.openPage(pageName));
+        this.formularViewer = new FormularViewer(
+            document.getElementById("formular_background")
+        );
 
-        this.groups.forEach(group => {
-            group.pages.forEach(entry => {
-                this.pageManager.registerPage(entry.name, entry.page);
-            });
-        });
+        this.formularViewer.register(
+            "addLeistungsabzeichen",
+            new AddLeistungsabzeichenFormular()
+        );
 
-        window.addEventListener("planora:navigate", event => this.openPage(event.detail))
-    }
-
-    initialize(){
-        this.navigation.initialize(this.groups);
-
-        document.getElementById("demo-pill").hidden = false;
-
-        this.openPage("dashboard");
-    }
-
-    openPage(pageName){
-        this.pageManager.showPage(pageName);
-
-        if(this.pageManager.currentPage === pageName){
-            this.navigation.setActiveItem(pageName);
-        }
     }
 }
 
-const application = new PlanoraApplication();
-application.initialize();
+document.addEventListener("DOMContentLoaded", () => {
+    window.app = new App();
+});

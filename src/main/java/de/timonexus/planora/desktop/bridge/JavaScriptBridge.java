@@ -3,53 +3,52 @@ package de.timonexus.planora.desktop.bridge;
 import org.cef.CefClient;
 import org.cef.browser.CefMessageRouter;
 
-import de.timonexus.planora.service.bridge.BridgeService;
+import de.timonexus.planora.services.bridge.BridgeService;
+import de.timonexus.planora.services.bridge.PlanoraApi;
 
 public class JavaScriptBridge {
-
-    // Attributes
+    
+    // attributes
     private final CefClient cefClient;
-    private CefMessageRouter messageRouter;
     private final BridgeService bridgeService;
+    private CefMessageRouter messageRouter;
+    private BridgeRequestHandler requestHandler;
 
-    // Constructor
-    public JavaScriptBridge(CefClient nCefClient) {
-        this.cefClient = nCefClient;
-        this.bridgeService = new BridgeService();
+    // constructor
+    public JavaScriptBridge(CefClient nCefClient){
+        this(nCefClient, createDefaultBridgeService());
     }
-    // Initialize bridge
-    public void initialize() {
+    public JavaScriptBridge(CefClient nCefClient, BridgeService nBridgeService){
+        this.cefClient = nCefClient;
+        this.bridgeService = nBridgeService;
+    }
 
-        if (this.messageRouter != null) {
-            throw new IllegalStateException(
-                "JavaScriptBridge has already been initialized."
-            );
-        }
+    
+    private static BridgeService createDefaultBridgeService(){
+        BridgeService service = new BridgeService();
+        new PlanoraApi().register(service);
+        return service;
+    }
 
-        this.messageRouter = CefMessageRouter.create(
-            new CefMessageRouter.CefMessageRouterConfig(
-                "planoraQuery",
-                "planoraCancel"
-            )
-        );
+    public void initialize(){
+        if(this.messageRouter != null) throw new IllegalStateException("JavaScriptBridge has already been initialized");
 
-        this.messageRouter.addHandler(
-            new BridgeRequestHandler(this.bridgeService),
-            true
-        );
-
+        this.messageRouter = CefMessageRouter.create(new CefMessageRouter.CefMessageRouterConfig("planoraQuery", "planoraCancel"));
+        this.requestHandler = new BridgeRequestHandler(this.bridgeService);
+        this.messageRouter.addHandler(this.requestHandler, true);
         this.cefClient.addMessageRouter(this.messageRouter);
     }
 
-    // Close bridge
-    public void close() {
-
-        if (this.messageRouter == null) {
-            return;
-        }
+    public void close(){
+        if(this.messageRouter == null) return;
 
         this.cefClient.removeMessageRouter(this.messageRouter);
         this.messageRouter.dispose();
         this.messageRouter = null;
+
+        if(requestHandler != null){
+            this.requestHandler.close();
+            this.requestHandler = null;
+        }
     }
 }

@@ -1,11 +1,12 @@
 package de.timonexus.planora;
 
-import de.timonexus.planora.version2.Application;
-import de.timonexus.planora.version2.services.PlanoraApplicationService;
+import de.timonexus.planora.services.application.PlanoraApplicationService_TB;
+import de.timonexus.planora.services.interfaces.application.ApplicationService_TB;
 
 public class Main{
     public static void main(String[] args){
-        Application application = new Application(new PlanoraApplicationService());
-        System.out.println(application.startApplication());
+        ApplicationService_TB applicationService = new PlanoraApplicationService_TB();
+
+        applicationService.startApplication();
     }
 }

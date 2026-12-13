@@ -1,4 +1,3 @@
-
 package de.timonexus.planora.database;
 
 import java.io.IOException;

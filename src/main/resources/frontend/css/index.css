@@ -1,0 +1,45 @@
+@import url(utils/colors.css);
+
+/*
+    PARTS
+*/
+@import url(parts/sidebar.css);
+@import url(parts/formulars/default/formular_background.css);
+
+/*
+    EXTENSION
+*/
+@import url(extensions/pageHeader.css);
+@import url(extensions/toolbar.css);
+@import url(extensions/table.css);
+
+* {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #3a3a3a transparent;;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--base);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+}
+
+::selection {
+    background: var(--primary-line);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #353535; border-radius: 10px; border: 2px solid var(--base); }
+::-webkit-scrollbar-thumb:hover { background: #454545; }
+
+.app {
+    display: flex;
+    height: 100vh;
+}

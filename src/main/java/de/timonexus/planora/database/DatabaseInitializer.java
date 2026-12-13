@@ -22,10 +22,7 @@ public class DatabaseInitializer {
 
     // Register all SQL files
     private void registerFiles() {
-        files.add("sql/Duties/CreateTable.sql");
-        files.add("sql/Ausbilder/CreateTable.sql");
-        files.add("sql/utilTables/DienstAusbilder_UT/CreateTable.sql");
-        files.add("sql/Abzeichen/CreateTable.sql");
+        files.add("sql/Leistungsabzeichen/CreateTable.sql");
     }
 
     // Initialize database tables

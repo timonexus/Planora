@@ -1,6 +1,0 @@
-CREATE TABLE IF NOT EXISTS duties (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    date TEXT NOT NULL,
-    time_kleine TEXT NOT NULL,
-    time_große TEXT NOT NULL
-);
