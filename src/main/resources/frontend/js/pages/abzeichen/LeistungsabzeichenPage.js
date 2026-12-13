@@ -277,7 +277,6 @@ class LeistungsabzeichenPage extends BasePage {
             .addEventListener("click", () => {
                 this.deleteSelected();
             });
-
     }
 
 

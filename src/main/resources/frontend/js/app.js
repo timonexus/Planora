@@ -14,6 +14,8 @@ class App{
             new AddLeistungsabzeichenFormular()
         );
 
+        this.formularViewer.register("addThemenkategorie", new AddThemenkategorieFormular());
+
     }
 }
 

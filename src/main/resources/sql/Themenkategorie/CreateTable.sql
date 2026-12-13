@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS themenkategorie (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    themenkategorieName TEXT NOT NULL
+);

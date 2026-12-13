@@ -17,6 +17,14 @@ class Api {
         return Api.call("abzeichen.delete", nId);
     }
 
+    // ---- Themenkategorien
+    static saveThemenkategorien(themenkategorien){
+        return Api.call("themenkategorien.save", themenkategorien);
+    }
+    static updateThemenkategorien(themenkategorien){
+        return Api.call("themenkategorien.update", themenkategorien);
+    }
+
     static call(nAction, nData = {}) {
 
         return new Promise((resolve, reject) => {

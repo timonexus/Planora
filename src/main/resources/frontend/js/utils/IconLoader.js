@@ -66,6 +66,17 @@ class IconLoader {
                         <path d="M12 8l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4L12 8z"/>
                     </svg>
                 `
+            },
+
+            {
+                name: "themenkategorien",
+                html: `
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3.5L16.5 11H7.5L12 3.5Z"/>
+                        <path d="M17 13.5A3.5 3.5 0 1 1 10 13.5A3.5 3.5 0 0 1 17 13.5Z"/>
+                        <path d="M4.5 13H8.5V19H4.5Z"/>
+                    </svg>
+                `
             }
 
         ];
