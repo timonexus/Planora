@@ -1,33 +1,54 @@
-
 @import url(../utils/colors.css);
+
 
 /* ========================================
    TABLE CONTAINER
 ======================================== */
 
-#table-host {
-    min-height: 0;
-    min-width: 0;
+.page-content {
+    display: flex;
+    flex-direction: column;
+
     width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+#table-host {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+
+    padding-top: 30px;
+    padding-bottom: 20px;
+
+    padding-left: 20px;
+    padding-right: 15px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    position: relative;
 
     display: flex;
     justify-content: center;
-    padding-top: 30px;
-    padding-bottom: 20px;
-    width: 100%;
-
-    overflow-y: auto;
-    overflow-x: auto;
-
-    position: relative;
 }
+
+
+/* ========================================
+   TABLE
+======================================== */
 
 .data-table {
     width: 100%;
-    margin: 0 20px;
+    height: fit-content;
+    margin: 0;
 
     border-collapse: separate;
     border-spacing: 0;
+
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
@@ -36,6 +57,7 @@
     text-align: left;
 }
 
+
 /* ========================================
    TABLE HEADER
 ======================================== */
@@ -43,12 +65,10 @@
 .data-table thead th {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 5;
 
     background: var(--card);
-}
 
-.data-table th {
     padding: 16px;
 
     color: var(--text-secondary);
@@ -59,6 +79,7 @@
 
     border-bottom: 1px solid var(--line);
 }
+
 
 /* ========================================
    TABLE BODY
@@ -89,6 +110,7 @@
 .data-table tbody tr:last-child td {
     border-bottom: none;
 }
+
 
 /* ========================================
    CHECKBOX
@@ -132,6 +154,7 @@
     transition: all 150ms ease;
 }
 
+
 /* Checked */
 
 .custom-checkbox input:checked + .checkmark {
@@ -152,11 +175,13 @@
     margin-top: -2px;
 }
 
+
 /* Hover */
 
 .custom-checkbox:hover .checkmark {
     border-color: var(--primary);
 }
+
 
 /* Focus */
 
@@ -164,6 +189,7 @@
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
+
 
 /* ========================================
    TIME
@@ -205,6 +231,7 @@
     text-align: center;
 }
 
+
 /* ========================================
    DATE
 ======================================== */
@@ -226,6 +253,7 @@
     font-size: 11px;
     font-weight: 400;
 }
+
 
 /* ========================================
    DELETE BUTTON
@@ -251,23 +279,18 @@
     border-radius: 10px;
 
     cursor: pointer;
-    transition: background 150ms ease;
+    transition: background 150ms ease, transform 150ms ease;
 }
 
-.deleteIcon:hover{
+.deleteIcon:hover {
     background: var(--dialog);
 }
 
-.deleteIcon:hover svg{
-    fill: var(--error)
+.deleteIcon:active {
+    transform: scale(0.95);
 }
 
-.deleteIcon:active, svg{
-    transform: scale(0.95); 
-    fill: var(--error);
-}
-
-.deleteIcon svg{
+.deleteIcon svg {
     width: 18px;
     height: 18px;
 
@@ -275,12 +298,111 @@
     transition: fill 150ms ease;
 }
 
-.delete-button:hover {
+.deleteIcon:hover svg {
+    fill: var(--error);
+}
+
+
+/* ========================================
+   BULK ACTION BAR
+======================================== */
+
+.bulk-action-bar {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+
+    min-width: 420px;
+    padding: 14px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    background: var(--app-bar);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.bulk-action-bar[hidden] {
+    display: none;
+}
+
+.bulk-action-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+#selected-count {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.bulk-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bulk-button {
+    padding: 9px 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--text);
+    background: var(--raised);
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.bulk-button:hover {
+    background: var(--card);
+}
+
+.bulk-button-danger:hover {
     background: var(--error);
 }
 
-.delete-button:hover .deleteIcon {
-    fill: var(--text);
+.bulk-button svg {
+    width: 17px;
+    height: 17px;
+
+    fill: currentColor;
 }
 
 
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+#table-host::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+#table-host::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#table-host::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 10px;
+}
+
+#table-host::-webkit-scrollbar-thumb:hover {
+    background: var(--text-disabled);
+}
