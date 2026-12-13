@@ -12,6 +12,7 @@ import org.cef.browser.CefFrame;
 import org.cef.callback.CefContextMenuParams;
 import org.cef.callback.CefMenuModel;
 import org.cef.handler.CefContextMenuHandlerAdapter;
+import org.cef.handler.CefDisplayHandlerAdapter;
 
 import de.timonexus.planora.desktop.bridge.JavaScriptBridge;
 
@@ -94,6 +95,28 @@ public class BrowserManager {
 
         // Create browser client
         this.cefClient = this.cefApp.createClient();
+
+    
+        this.cefClient.addDisplayHandler(new CefDisplayHandlerAdapter() {
+
+            @Override
+            public boolean onConsoleMessage(
+                    CefBrowser browser,
+                    CefSettings.LogSeverity level,
+                    String message,
+                    String source,
+                    int line) {
+
+                System.out.println(
+                    "[JavaScript Console] "
+                    + level + " | "
+                    + message + " | "
+                    + source + ":" + line
+                );
+
+                return false;
+            }
+        });
 
 
 

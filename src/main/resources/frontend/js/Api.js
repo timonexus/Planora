@@ -1,0 +1,53 @@
+
+class Api {
+
+    // ---- Abzeichen
+    static saveAbzeichen(abzeichen) {
+        return Api.call("abzeichen.save", abzeichen);
+    }
+
+    static call(nAction, nData = {}) {
+
+        return new Promise((resolve, reject) => {
+
+            window.planoraQuery({
+                request: JSON.stringify({
+                    action: nAction,
+                    data: nData
+                }),
+
+                persist: false,
+
+                onSuccess(response) {
+
+                    let result;
+
+                    try {
+                        result = JSON.parse(response);
+                    } catch (error) {
+                        reject(new Error("Ungültige Antwort von Java."));
+                        return;
+                    }
+
+                    if (result.success) {
+                        resolve(result.data);
+                        return;
+                    }
+
+                    const error = new Error(
+                        result.error?.message ?? "Unbekannter Fehler."
+                    );
+
+                    error.code = result.error?.code;
+                    reject(error);
+                },
+
+                onFailure(code, message) {
+                    reject(
+                        new Error(`Verbindung zu Java fehlgeschlagen (${code}: ${message}).`)
+                    );
+                }
+            });
+        });
+    }
+}

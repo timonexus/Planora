@@ -1,30 +1,18 @@
 package de.timonexus.planora.services.bridge;
 
-import java.util.Map;
+import de.timonexus.planora.services.ModelServices.AbzeichenService_TB;
 
 public class PlanoraApi {
     
     // attributes
-    //private final Repository dienste;
+    private final AbzeichenService_TB abzeichenService;
 
     // constructor
     public PlanoraApi(){
-        //this.dienste = new DienstRepository();
+        this.abzeichenService = new AbzeichenService_TB();
     }
 
     public void register(BridgeService nBridge){
-        //nBridge.registerRequest("dienste.list", null);
-
-        nBridge.registerRequest(
-            "dienste.list",
-            data -> {
-                System.out.println("[PlanoraApi] dienste.list aufgerufen");
-
-                return Map.of(
-                    "message", "Planora API funktioniert!",
-                    "dienste", java.util.List.of()
-                );
-            }
-        );
+        nBridge.registerRequest("abzeichen.save", data -> this.abzeichenService.save(data));
     }
 }
