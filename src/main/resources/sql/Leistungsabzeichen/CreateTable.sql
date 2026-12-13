@@ -1,4 +1,4 @@
 CREATE TABLE IF NOT EXISTS abzeichen (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    abzeichenName TEXT NOT NULL UNIQUE
+    abzeichenName TEXT NOT NULL
 );

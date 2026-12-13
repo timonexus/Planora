@@ -23,4 +23,6 @@ class Formular {
     setBasePage(nBasePage){
         this.basePage = nBasePage;
     }
+
+    setData(){}
 }

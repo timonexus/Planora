@@ -1,5 +1,6 @@
 package de.timonexus.planora.services.ModelServices;
 
+import java.util.List;
 import java.util.Map;
 
 import de.timonexus.planora.models.Abzeichen;
@@ -31,6 +32,11 @@ public class AbzeichenService_TB implements ModelService_TB, Service_TB{
 
     public Object[] loadAll() throws Exception {
         return this.abzeichenRepository.loadAll();
+    }
+
+    public Object delete(Map<String, Object> nData) throws Exception {
+        this.abzeichenRepository.delete(List.of(this.number(nData, "id", 0)));
+        return null;
     }
     
 }

@@ -1,66 +1,90 @@
+
 @import url(../utils/colors.css);
 
-#table-host{
+/* ========================================
+   TABLE CONTAINER
+======================================== */
+
+#table-host {
     display: flex;
     justify-content: center;
     padding-top: 30px;
+    width: 100%;
 }
 
 .data-table {
     width: 100%;
+    margin: 0 20px;
+
     border-collapse: separate;
     border-spacing: 0;
+    border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
 
-    margin: 0 20px;
-
-    color: #E0E0E0;
+    color: var(--text);
     text-align: left;
-
-    border: 1px solid #2D2D2D;
 }
 
-.data-table th,
-.data-table td {
-    padding: 16px;
-    border-bottom: 1px solid #383838;
-}
+/* ========================================
+   TABLE HEADER
+======================================== */
 
-.data-table thead {
-    background: #272727;
+.data-table thead th {
+    background: var(--card);
 }
 
 .data-table th {
-    color: #A0A0A0;
-    font-weight: 600;
+    padding: 16px;
+
+    color: var(--text-secondary);
     font-size: 12px;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+
+    border-bottom: 1px solid var(--line);
 }
 
+/* ========================================
+   TABLE BODY
+======================================== */
+
 .data-table td {
+    padding: 16px;
+
+    color: var(--text);
     font-size: 14px;
+
+    border-bottom: 1px solid var(--line);
 }
 
 .data-table tbody tr {
-    transition: background 150ms ease;
-
     cursor: pointer;
+    transition: background 150ms ease;
 }
 
 .data-table tbody tr:hover {
-    background: #2D2D2D;
+    background: var(--raised);
+}
+
+.data-table tbody tr.selected {
+    background: var(--primary-line);
 }
 
 .data-table tbody tr:last-child td {
     border-bottom: none;
 }
 
+/* ========================================
+   CHECKBOX
+======================================== */
+
 .checkbox-column {
     width: 45px;
     min-width: 45px;
     padding: 0 !important;
+
     text-align: center;
     vertical-align: middle;
 }
@@ -84,29 +108,30 @@
     width: 17px;
     height: 17px;
 
-    border: 1.5px solid #6C6C6C;
-    border-radius: 5px;
-
     display: flex;
     align-items: center;
     justify-content: center;
 
+    border: 1.5px solid var(--text-disabled);
+    border-radius: 5px;
+
     transition: all 150ms ease;
 }
 
-/* Aktivierter Zustand */
+/* Checked */
+
 .custom-checkbox input:checked + .checkmark {
     background: var(--primary);
-    border-color: var(--primary-line);
+    border-color: var(--primary);
 }
 
-/* Häkchen */
 .custom-checkbox input:checked + .checkmark::after {
     content: "";
+
     width: 4px;
     height: 8px;
 
-    border: solid #121212;
+    border: solid var(--base);
     border-width: 0 2px 2px 0;
 
     transform: rotate(45deg);
@@ -114,46 +139,50 @@
 }
 
 /* Hover */
+
 .custom-checkbox:hover .checkmark {
     border-color: var(--primary);
 }
 
-/* Tastaturfokus */
+/* Focus */
+
 .custom-checkbox input:focus-visible + .checkmark {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
 
-.time_ground{
+/* ========================================
+   TIME
+======================================== */
+
+.time_ground {
     width: 80px;
     height: 30px;
 
-    border-radius: 20px;
-    background: var(--card);
-
     display: flex;
-    flex-direction: row;
     align-items: center;
+
+    background: var(--card);
+    border-radius: 20px;
 }
 
-.time_ground_svg{
+.time_ground_svg {
     height: 100%;
-    aspect-ratio: 1/1;
+    aspect-ratio: 1 / 1;
 
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.time_ground_svg svg{
-    fill: var(--text-secondary);
-
+.time_ground_svg svg {
     width: 16px;
     height: 16px;
+
+    fill: var(--text-secondary);
 }
 
-.time_ground_text{
-
+.time_ground_text {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -162,13 +191,9 @@
     text-align: center;
 }
 
-.data-table tbody tr:hover {
-    background-color: #292929;
-}
-
-.data-table tbody tr.selected {
-    background-color: var(--primary-line);
-}
+/* ========================================
+   DATE
+======================================== */
 
 .date-cell {
     display: flex;
@@ -177,13 +202,69 @@
 }
 
 .date-main {
-    color: #E0E0E0;
+    color: var(--text);
     font-size: 14px;
     font-weight: 500;
 }
 
 .date-relative {
-    color: #808080;
+    color: var(--text-secondary);
     font-size: 11px;
     font-weight: 400;
+}
+
+/* ========================================
+   DELETE BUTTON
+======================================== */
+
+#deleteIconColumn {
+    width: 55px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.deleteIcon {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--raised);
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.deleteIcon:hover{
+    background: var(--dialog);
+}
+
+.deleteIcon:hover svg{
+    fill: var(--error)
+}
+
+.deleteIcon:active, svg{
+    transform: scale(0.95); 
+    fill: var(--error);
+}
+
+.deleteIcon svg{
+    width: 18px;
+    height: 18px;
+
+    fill: var(--text-secondary);
+    transition: fill 150ms ease;
+}
+
+.delete-button:hover {
+    background: var(--error);
+}
+
+.delete-button:hover .deleteIcon {
+    fill: var(--text);
 }

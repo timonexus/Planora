@@ -1,3 +1,4 @@
+
 class FormularViewer {
 
     constructor(container) {
@@ -11,31 +12,44 @@ class FormularViewer {
     register(name, formular) {
 
         if (this.formulare.has(name)) {
-            throw new Error(`[FormularViewer] Formular '${name}' existiert bereits.`);
+            throw new Error(
+                `[FormularViewer] Formular '${name}' existiert bereits.`
+            );
         }
 
         this.formulare.set(name, formular);
     }
 
-    open(name, nBasePage) {
+    open(name, nBasePage, data = null) {
 
         const formular = this.formulare.get(name);
 
-        formular.setBasePage(nBasePage);
-
         if (!formular) {
-            console.warn(`[FormularViewer] Formular '${name}' nicht gefunden.`);
+            console.warn(
+                `[FormularViewer] Formular '${name}' nicht gefunden.`
+            );
             return;
         }
 
         this.close();
+
+        formular.setBasePage(nBasePage);
+
+        // Bei JEDEM Öffnen Daten überschreiben
+        formular.setData(data);
 
         this.currentFormular = formular;
 
         this.container.innerHTML = formular.render();
         this.container.hidden = false;
 
-        const formularElement = this.container.querySelector(".formular_base");
+        const formularElement =
+            this.container.querySelector(".formular_base");
+
+        if (!formularElement) {
+            console.error("[FormularViewer] Formular-Element fehlt.");
+            return;
+        }
 
         formular.onEnter(formularElement);
     }
@@ -45,6 +59,7 @@ class FormularViewer {
         if (!this.currentFormular) return;
 
         try {
+
             const saved = await this.currentFormular.save();
 
             if (saved !== false) {
@@ -52,7 +67,10 @@ class FormularViewer {
             }
 
         } catch (error) {
-            console.error("[FormularViewer] Fehler beim Speichern:", error);
+            console.error(
+                "[FormularViewer] Fehler beim Speichern:",
+                error
+            );
         }
     }
 

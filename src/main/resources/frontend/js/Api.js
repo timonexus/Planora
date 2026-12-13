@@ -2,8 +2,20 @@
 class Api {
 
     // ---- Abzeichen
-    static saveAbzeichen(abzeichen) { return Api.call("abzeichen.save", abzeichen);}
-    static loadAbzeichen() {return Api.call("abzeichen.loadAll");}
+    static saveAbzeichen(abzeichen) {
+        return Api.call("abzeichen.save", abzeichen);
+    }
+
+    static updateAbzeichen(abzeichen) {
+        return Api.call("abzeichen.update", abzeichen);
+    }
+
+    static loadAbzeichen() {
+        return Api.call("abzeichen.loadAll");
+    }
+    static deleteAbzeichen(nId){
+        return Api.call("abzeichen.delete", nId);
+    }
 
     static call(nAction, nData = {}) {
 

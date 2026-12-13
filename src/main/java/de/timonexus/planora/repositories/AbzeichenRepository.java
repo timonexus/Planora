@@ -48,10 +48,14 @@ public class AbzeichenRepository implements Repository{
         return id;
     }
 
-    @Override
     public void delete(List<Integer> nLineIds) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
+        try {
+            for(int id : nLineIds){
+                this.executeSQL(this.readSqlFile("sql/Leistungsabzeichen/Delete.sql"), id);
+            }
+        } catch (SQLException | IOException e) {
+            e.printStackTrace();
+        }
     }
     
 }

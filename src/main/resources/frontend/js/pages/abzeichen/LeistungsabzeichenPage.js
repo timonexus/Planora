@@ -1,22 +1,22 @@
 
 class LeistungsabzeichenPage extends BasePage {
 
-    constructor() {
+    constructor(formularViewer) {
+
         super(
             "Leistungsabzeichen",
             "Plane Dienste und erfasse die Anwesenheit deiner Ausbilder."
         );
 
+        this.formularViewer = formularViewer;
+
         this.search = "";
         this.filter = "all";
-
         this.dienste = [];
-
         this.cleanSearchfield = null;
     }
 
     render() {
-
         return `
             <div class="pageHeader">
 
@@ -89,6 +89,8 @@ class LeistungsabzeichenPage extends BasePage {
                             <th>Themenanzahl</th>
                             <th>Gruppenanzahl</th>
 
+                            <th></th>
+
                         </tr>
                     </thead>
 
@@ -103,6 +105,7 @@ class LeistungsabzeichenPage extends BasePage {
 
     // Wird nach dem Einfügen des HTML aufgerufen
     onEnter(container) {
+
         super.onEnter(container);
 
         this.initializeEventListeners();
@@ -112,7 +115,26 @@ class LeistungsabzeichenPage extends BasePage {
 
         this.table = new LeistungsabzeichenTable(
             this.content.querySelector("#table-body"),
-            this.content.querySelector("#select-all")
+            this.content.querySelector("#select-all"),
+
+            (abzeichen) => {
+
+                window.app.formularViewer.open(
+                    "addLeistungsabzeichen",
+                    this,
+                    abzeichen
+                );
+
+            }
+        );
+
+        this.abzeichenSavedListener = () => {
+            this.refreshTable();
+        };
+
+        window.addEventListener(
+            "planora:abzeichen-saved",
+            this.abzeichenSavedListener
         );
 
         this.table.initialize();
@@ -120,53 +142,80 @@ class LeistungsabzeichenPage extends BasePage {
 
     initializeEventListeners() {
 
-        // Suchfeld
-        const searchfield = this.content.querySelector("#search_inputfield");
+        const searchfield = this.content.querySelector(
+            "#search_inputfield"
+        );
 
+        const clearButton = this.content.querySelector(
+            "#search_iconClose_container"
+        );
+
+        // Suche
         searchfield.addEventListener("input", event => {
 
-            this.search = event.target.value.trim().toLowerCase();
+            this.search = event.target.value;
 
             this.update();
 
         });
 
-
-        // Suchfeld leeren
-        const clearButton = this.content.querySelector("#search_iconClose_container");
-
+        // Suche zurücksetzen
         clearButton.addEventListener("click", () => {
 
             searchfield.value = "";
-            searchfield.focus();
-
             this.search = "";
 
             this.update();
 
+            searchfield.focus();
+
         });
 
+        // Neues Abzeichen
         const addButton = this.content.querySelector("#new-duty");
-        addButton.addEventListener("click", event => {
-            app.formularViewer.open("addLeistungsabzeichen", this);
-        })
+
+        addButton.addEventListener("click", () => {
+
+            window.app.formularViewer.open(
+                "addLeistungsabzeichen",
+                this
+            );
+
+        });
 
     }
 
     update() {
 
-        console.log("[DienstPage] Aktualisiere Tabelle");
+        if (!this.table) return;
 
-        // Hier folgen später:
-        // 1. Dienste filtern
-        // 2. Suchbegriff anwenden
-        // 3. Tabelle neu rendern
+        this.table.setSearch(this.search);
 
     }
 
     onLeave() {
+
         super.onLeave();
+
+        if (this.abzeichenSavedListener) {
+
+            window.removeEventListener(
+                "planora:abzeichen-saved",
+                this.abzeichenSavedListener
+            );
+
+            this.abzeichenSavedListener = null;
+        }
+
         this.cleanSearchfield = null;
+    }
+
+    async refreshTable() {
+
+        await this.table.initialize();
+
+        this.update();
+
     }
 
 }
