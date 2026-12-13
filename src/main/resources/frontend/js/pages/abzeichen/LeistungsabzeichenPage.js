@@ -100,6 +100,32 @@ class LeistungsabzeichenPage extends BasePage {
                 </table>
 
             </div>
+
+
+            <div id="bulk-action-bar" class="bulk-action-bar" hidden>
+
+                <div class="bulk-action-info">
+                    <span id="selected-count">0</span>
+                    <span>Abzeichen ausgewählt</span>
+                </div>
+
+                <div class="bulk-action-buttons">
+
+                    <button id="clear-selection" class="bulk-button">
+                        Auswahl aufheben
+                    </button>
+
+                    <button id="delete-selected" class="bulk-button bulk-button-danger">
+                        <svg viewBox="1 1 18 18">
+                            <path d="M6.5,17q-0.62,0-1.06-0.44T5,15.5V5.5H4V4H8V3h4V4h4V5.5H15v9.99q0,0.63-0.44,1.07T13.5,17h-7Zm7-11.5h-7v10h7V5.5Z"/>
+                        </svg>
+                        Löschen
+                    </button>
+
+                </div>
+
+            </div>
+
         `;
     }
 
@@ -140,50 +166,236 @@ class LeistungsabzeichenPage extends BasePage {
         this.table.initialize();
     }
 
+
     initializeEventListeners() {
 
-        const searchfield = this.content.querySelector(
-            "#search_inputfield"
-        );
-
-        const clearButton = this.content.querySelector(
-            "#search_iconClose_container"
-        );
+        const searchfield = this.content.querySelector("#search_inputfield");
+        const clearButton = this.content.querySelector("#search_iconClose_container");
+        const selectAllCheckbox = this.content.querySelector("#select-all");
+        const tableBody = this.content.querySelector("#table-body");
+        const selectAll = this.content.querySelector("#select-all");
 
         // Suche
         searchfield.addEventListener("input", event => {
-
             this.search = event.target.value;
-
             this.update();
-
         });
 
         // Suche zurücksetzen
         clearButton.addEventListener("click", () => {
-
             searchfield.value = "";
             this.search = "";
-
             this.update();
-
             searchfield.focus();
-
         });
 
         // Neues Abzeichen
         const addButton = this.content.querySelector("#new-duty");
 
         addButton.addEventListener("click", () => {
-
             window.app.formularViewer.open(
                 "addLeistungsabzeichen",
                 this
             );
-
         });
 
+        // Alle sichtbaren Abzeichen auswählen
+        selectAllCheckbox.addEventListener("change", () => {
+
+            const checkboxes = tableBody.querySelectorAll(".row-checkbox");
+
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAllCheckbox.checked;
+
+                const row = checkbox.closest("tr");
+                row?.classList.toggle("selected", checkbox.checked);
+            });
+
+            this.updateSelectAllCheckbox();
+        });
+
+        // Änderungen einzelner Checkboxen beobachten
+        tableBody.addEventListener("change", event => {
+
+            if (!event.target.matches(".row-checkbox")) return;
+
+            this.updateSelectAllCheckbox();
+        });
+
+        // Einzelne Checkbox
+        tableBody.addEventListener("change", event => {
+
+            if (!event.target.matches(".row-checkbox")) return;
+
+            const checkbox = event.target;
+            const id = Number(checkbox.value);
+
+            if (checkbox.checked) {
+                this.selectedIds.add(id);
+            } else {
+                this.selectedIds.delete(id);
+            }
+
+            this.table.setSelectedIds(this.selectedIds);
+
+            this.updateSelection();
+        });
+
+
+        // Alle sichtbaren Einträge auswählen
+        selectAll.addEventListener("change", () => {
+
+            const checkboxes = tableBody.querySelectorAll(".row-checkbox");
+
+            checkboxes.forEach(checkbox => {
+
+                const id = Number(checkbox.value);
+
+                if (selectAll.checked) {
+                    this.selectedIds.add(id);
+                } else {
+                    this.selectedIds.delete(id);
+                }
+
+            });
+
+            this.table.setSelectedIds(this.selectedIds);
+
+            this.updateSelection();
+        });
+
+
+        // Auswahl aufheben
+        this.content.querySelector("#clear-selection")
+            .addEventListener("click", () => {
+                this.clearSelection();
+            });
+
+
+        // Mehrfach löschen
+        this.content.querySelector("#delete-selected")
+            .addEventListener("click", () => {
+                this.deleteSelected();
+            });
+
     }
+
+
+    updateSelectAllCheckbox() {
+
+        const selectAllCheckbox = this.content.querySelector("#select-all");
+
+        if (!selectAllCheckbox) return;
+
+        const checkboxes = this.content.querySelectorAll(
+            "#table-body .row-checkbox"
+        );
+
+        const total = checkboxes.length;
+
+        const selected = [...checkboxes].filter(
+            checkbox => checkbox.checked
+        ).length;
+
+        // Keine Einträge vorhanden
+        selectAllCheckbox.disabled = total === 0;
+
+        // Alle ausgewählt
+        selectAllCheckbox.checked =
+            total > 0 && selected === total;
+
+        // Nur ein Teil ausgewählt
+        selectAllCheckbox.indeterminate =
+            selected > 0 && selected < total;
+    }
+
+
+    updateSelection() {
+
+        const count = this.selectedIds.size;
+
+        const actionBar = this.content.querySelector("#bulk-action-bar");
+        const countElement = this.content.querySelector("#selected-count");
+
+        actionBar.hidden = count === 0;
+        countElement.textContent = count;
+
+        this.updateSelectAllCheckbox();
+    }
+
+
+    updateSelectAllCheckbox() {
+
+        const selectAll = this.content.querySelector("#select-all");
+
+        if (!selectAll) return;
+
+        const checkboxes = this.content.querySelectorAll(
+            "#table-body .row-checkbox"
+        );
+
+        const total = checkboxes.length;
+
+        const selected = [...checkboxes].filter(
+            checkbox => checkbox.checked
+        ).length;
+
+        selectAll.disabled = total === 0;
+        selectAll.checked = total > 0 && selected === total;
+        selectAll.indeterminate = selected > 0 && selected < total;
+    }
+
+
+    clearSelection() {
+
+        this.selectedIds.clear();
+
+        this.table.setSelectedIds(this.selectedIds);
+
+        this.updateSelection();
+    }
+
+
+    async deleteSelected() {
+
+        const ids = [...this.selectedIds];
+
+        if (ids.length === 0) return;
+
+        const confirmed = confirm(
+            `Möchtest du wirklich ${ids.length} Abzeichen löschen?`
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            // Alle ausgewählten Abzeichen löschen
+            await Promise.all(
+                ids.map(id => Api.deleteAbzeichen({ id }))
+            );
+
+            this.selectedIds.clear();
+
+            await this.table.initialize();
+
+            this.updateSelection();
+
+        } catch (error) {
+
+            console.error(
+                "[LeistungsabzeichenPage] Mehrfachlöschen fehlgeschlagen:",
+                error
+            );
+
+            alert("Einige Abzeichen konnten möglicherweise nicht gelöscht werden.");
+
+            // Aktuelle Daten erneut laden
+            await this.table.initialize();
+            this.updateSelection();
+        }
+    }
+
 
     update() {
 
@@ -191,6 +403,7 @@ class LeistungsabzeichenPage extends BasePage {
 
         this.table.setSearch(this.search);
 
+        this.updateSelectAllCheckbox();
     }
 
     onLeave() {
@@ -210,12 +423,12 @@ class LeistungsabzeichenPage extends BasePage {
         this.cleanSearchfield = null;
     }
 
+
     async refreshTable() {
 
         await this.table.initialize();
 
         this.update();
-
     }
 
 }

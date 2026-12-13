@@ -21,7 +21,7 @@ class AddLeistungsabzeichenFormular extends Formular {
                         ${
                             isEdit
                                 ? '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>'
-                                : '<path d="M12 5v14M5 12h14"/>'
+                                : '<path d="M12 5v14"/><path d="M5 12h14"/>'
                         }
                     </svg>
 

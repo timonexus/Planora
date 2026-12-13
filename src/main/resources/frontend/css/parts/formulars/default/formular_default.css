@@ -19,16 +19,16 @@
 }
 
 .formular_header svg{
-    width: 40px;
-    height: 40px;
+    width: 35px;
+    height: 35px;
 
     background: var(--card);
     border-radius: 20px;
 
-    fill: var(--text);
+    fill: none;
 
     stroke-width: 2.5;
-    stroke: currentColor;
+    stroke: var(--text-disabled);
     stroke-linecap: round;
     stroke-linejoin: round;
 }

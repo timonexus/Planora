@@ -6,6 +6,8 @@ class BasePage {
         this.description = description;
 
         this.content = null;
+
+        this.selectedIds = new Set();
     }
 
     render() {
