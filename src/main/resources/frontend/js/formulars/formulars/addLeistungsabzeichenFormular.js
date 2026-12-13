@@ -42,21 +42,14 @@ class AddLeistungsabzeichenFormular extends Formular {
 
     async save() {
 
-        const input = this.content.querySelector(
-            "#formular_inputField_Leistungsabzeichenname"
-        );
-
+        const input = this.content.querySelector("#formular_inputField_Leistungsabzeichenname");
         const name = input.value.trim();
-
         if (!name) {
             input.focus();
             return false;
         }
-
         Api.saveAbzeichen({abzeichenName: name});
-
         this.basePage.table.initialize();
-
         return true;
     }
 }

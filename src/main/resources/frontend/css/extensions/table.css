@@ -167,11 +167,7 @@
 }
 
 .data-table tbody tr.selected {
-    background-color: var(--primary);
-}
-
-.data-table tbody tr.selected:hover {
-    background-color: var(--primary);
+    background-color: var(--primary-line);
 }
 
 .date-cell {
