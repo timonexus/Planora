@@ -92,9 +92,6 @@
     justify-content: center;
 }
 
-.search_icon_container svg {
-    transition: fill 0.2s ease;
-}
 
 #search_iconSearch_container {
     border-right: 1.5px solid rgba(255, 255, 255, 0.07);
@@ -115,6 +112,8 @@
     height: 20px;
     fill: #6c6c6c;
     flex-shrink: 0;
+
+    transition: fill 0.2s ease;
 }
 
 .search .search_input{
