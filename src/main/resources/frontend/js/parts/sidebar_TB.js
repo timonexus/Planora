@@ -25,23 +25,7 @@ class Sidebar_TB{
                         </div>
                     </div>
 
-                    <div class="sidebar_navigationContainer" id="sidebar_navigationContainer">
-                        <div class="sidebar_navigationGroup" id="sidebar_navigationGroup">
-                            <p class="sidebar_navigationGroup_title" id="sidebar_navigationGroup_title">ÜBERSICHT</p>
-                            <div class="sidebar_navigationElement">
-                                <div class="sidebar_navigationElement_icon"></div>
-                                <div class="sidebar_navigationElement_text">
-                                    <p>Dashboard</p>
-                                </div>
-                            </div>
-                            <div class="sidebar_navigationElement">
-                                <div class="sidebar_navigationElement_icon"></div>
-                                <div class="sidebar_navigationElement_text">
-                                    <p>Kalendar</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="sidebar_navigationContainer" id="sidebar_navigationContainer"></div>
 
                     <div class="sidebar_footer" id="sidebar_footer">
                         <div class="sidebar_footer_version" id="sidebar_footer_version">
@@ -58,5 +42,12 @@ class Sidebar_TB{
 
         template.innerHTML = this.html.trim();
         return template.content.firstElementChild;
+    }
+
+    onEnter(){
+        const navigationContainer = document.getElementById("sidebar_navigationContainer");
+        this.pageManager = new PageManager_TB(navigationContainer);
+
+        this.pageManager.fillNavigation();
     }
 }

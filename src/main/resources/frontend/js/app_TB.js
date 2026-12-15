@@ -11,6 +11,7 @@ class App_TB{
 
     addParts(){
         this.appContainer.appendChild(this.sidebar.getHTML());
+        this.sidebar.onEnter();
     }
 }
 

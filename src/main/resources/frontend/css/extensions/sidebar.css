@@ -154,9 +154,22 @@
     aspect-ratio: 1/1;
 
     margin-left: 5px;
+}
 
-    background: var(--dialog);
-    border-radius: 3px;
+.sidebar_navigationElement_icon svg{
+    width: 25px;
+    height: 25px;
+
+    fill: var(--text-secondary);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: stroke 180ms ease, transform 180ms ease;
+}
+
+.sidebar_navigationElement:hover .sidebar_navigationElement_icon svg{
+    fill: var(--text);
 }
 
 .sidebar_navigationElement_text{
