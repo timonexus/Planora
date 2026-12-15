@@ -1,6 +1,11 @@
 
 class Api {
 
+    // ---- Themen
+    static loadThemen() {
+        return Api.call("themen.loadAll");
+    }
+
     // ---- Abzeichen
     static saveAbzeichen(abzeichen) {
         return Api.call("abzeichen.save", abzeichen);
@@ -29,6 +34,9 @@ class Api {
     }
     static deleteThemenkategorie(nId){
         return Api.call("themenkategorien.delete", nId);
+    }
+    static loadKategorie(nId){
+        return Api.call("themenkategorie.loadById")
     }
 
     static call(nAction, nData = {}) {

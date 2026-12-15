@@ -53,7 +53,7 @@ class ThemenPage_TB extends BasePage{
 
             </div>
 
-            <div id="table-host">
+            <div id="tableContainer_Themen">
 
                 <table class="data-table">
 
@@ -76,7 +76,7 @@ class ThemenPage_TB extends BasePage{
                         </tr>
                     </thead>
 
-                    <tbody id="table-body"></tbody>
+                    <tbody id="tableBody_Themen"></tbody>
 
                 </table>
 
@@ -115,6 +115,9 @@ class ThemenPage_TB extends BasePage{
 
         super.onEnter(container);
         this.initializeEventListener();
+
+        this.table = new ThemenPageTable_TB(document.getElementById("tableBody_Themen"));
+        this.table.fillTable();
     }
 
     initializeEventListener(){
