@@ -43,5 +43,24 @@ class PageManager_TB{
         }
 
         this.navigationContainer.innerHTML = this.html;
+
+        this.initializeNavigation();
+    }
+
+    initializeNavigation() {
+        const navigationElements = this.navigationContainer.querySelectorAll(".sidebar_navigationElement");
+
+        navigationElements.forEach(element => {
+            element.addEventListener("click", () => {
+                const pageName = element.dataset.page;
+
+                this.navigateTo(pageName);
+            })
+        });
+    }
+
+    navigateTo(nPageName){
+        const page = this.pages.flatMap(category => category.pages).find(page => page.pageName === nPageName);
+        console.log(nPageName);
     }
 }
