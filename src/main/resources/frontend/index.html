@@ -4,60 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planora</title>
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="app">
-        <aside class="sidebar">
-            <div class="sidebar_header">
-                <div class="brand_mark">
-                    <img src="../logo/LogoPlanora_[2026-11-15].png" alt="Logo">
-                </div>
-                <div class="sidebar_header_text">
-                    <h1>Planora</h1>
-                    <span>Ausbildungsplanung</span>
-                </div>
-            </div>
+    <div class="appContainer" id="appContainer"></div>
 
-            <nav class="sidebar_navigation" id="sidebar_navigation">
-            </nav>
-
-            <div class="sidebar_footer">
-                <span class="appVersion" id="appVersion">1.0.0-SNAPSHOT</span>
-            </div>
-        </aside>
-
-        <main class="content" id="page_container">
-        </main>
-    </div>
-
-    <div class="formular_background" id="formular_background" hidden>
-    </div>
+    <div class="notificationLayer" id="notificationLayer" hidden></div>
 </body>
 
-<script src="js/extensions/Table.js"></script>
-<script src="js/pages/themenkategorie/ThemenkategorieTable.js"></script>
-<script src="js/pages/abzeichen/LeistungsabzeichenTable.js"></script>
-<script src="js/pages/BasePage.js"></script>
-<script src="js/sidebar/PageLoader.js"></script>
+<script src="js/utils/LogoLoader_TB.js"></script>
 
-<script src="js/pages/DashboardPage.js"></script>
-<script src="js/pages/KalendarPage.js"></script>
-<script src="js/pages/DienstPage.js"></script>
-<script src="js/pages/abzeichen/LeistungsabzeichenPage.js"></script>
-<script src="js/pages/themenkategorie/ThemenkategoriePage.js"></script>
-<script src="js/pages/themen/ThemenPage_TB.js"></script>
+<script src="js/parts/sidebar_TB.js"></script>
 
-<script src="js/extensions/TimeSelector.js"></script>
-<script src="js/extensions/SearchBar.js"></script>
+<script src="js/app_TB.js"></script>
 
-<script src="js/pages/pageRegistry.js"></script>
-<script src="js/Api.js"></script>
-<script src="js/utils/IconLoader.js"></script>
-<script src="js/sidebar/navigation.js"></script>
-<script src="js/formulars/formular.js"></script>
-<script src="js/formulars/formularViewer.js"></script>
-<script src="js/formulars/formulars/addLeistungsabzeichenFormular.js"></script>
-<script src="js/formulars/formulars/addThemenkategorieFormular.js"></script>
-<script src="js/app.js"></script>
 </html>
