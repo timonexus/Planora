@@ -43,7 +43,6 @@ class PageManager_TB{
         }
 
         this.navigationContainer.innerHTML = this.html;
-
         this.initializeNavigation();
     }
 
@@ -53,7 +52,6 @@ class PageManager_TB{
         navigationElements.forEach(element => {
             element.addEventListener("click", () => {
                 const pageName = element.dataset.page;
-
                 this.navigateTo(pageName);
             })
         });
