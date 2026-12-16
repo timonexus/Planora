@@ -1,3 +1,3 @@
-class KalenderPage_TB{
-    
+class KalenderPage_TB extends BasePage_TB{
+
 }
