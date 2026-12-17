@@ -8,7 +8,6 @@ class PageManager_TB{
     ];
 
     navigationContainer = "";
-
     html = "";
 
     constructor(nNavigationContainer){
