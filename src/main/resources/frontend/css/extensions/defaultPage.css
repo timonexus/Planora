@@ -1,0 +1,139 @@
+.defaultPage {
+    width: 100%;
+    height: calc(100% - 40px);
+
+    margin: 16px 16px 16px 0px;
+}
+
+.pageHeader {
+    width: 100%;
+}
+
+.pageHeader_headline {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    margin-top: 0;
+}
+
+.pageHeader_headline_title{
+    font-size: 16px;
+
+    line-height: 15px;
+
+    justify-self: start;
+}
+
+.pageHeader_headline_actionButton{
+    width: 240px;
+    height: 40px;
+
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid var(--line);
+
+    display: flex;
+    justify-self: end;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+
+    padding: 0 10px;
+
+    cursor: pointer;
+}
+
+.pageHeader_headline_actionButton:active{
+    transform: scale(0.97);
+}
+
+.pageHeader_headline_actionButton:hover{
+    background: var(--menu);
+}
+
+.pageHeader_headline_actionButton p{
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.pageHeader_headline_actionButton_icon svg{
+    width: 18px;
+    height: 18px;
+    flex: none;
+
+    display: block;
+
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+/*
+    SEARCHBAR
+*/
+
+.pageHeader_toolbox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 10px;
+}
+
+.pageHeader_toolbox_searchGround{
+    width: 300px;
+    height: 40px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-self: center;
+
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid var(--line);
+
+    overflow: hidden;
+}
+
+.pageHeader_toolbox_searchbar_icon{
+    height: 100%;
+    aspect-ratio: 1/1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-right: 1px solid var(--line);
+}
+
+.pageHeader_toolbox_searchbar_icon svg{
+    fill: var(--text-secondary);
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pageHeader_toolbox_searchGround input{
+    width: 100%;
+    height: 100%;
+
+    background: none;
+    outline: none;
+    border: none;
+
+    color: var(--text-secondary);
+
+    padding-left: 8px;
+}
+
+.pageHeader_toolbox_searchGround::placeholder{
+    color: var(--text-disabled);
+}
+
+.pageHeader_toolbox_searchGround:focus-within{
+    border: 1px solid #a0a0a0;
+}

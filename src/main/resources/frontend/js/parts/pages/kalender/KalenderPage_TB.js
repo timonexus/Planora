@@ -8,7 +8,10 @@ class KalenderPage_TB extends BasePage_TB{
 
     buildHTML() {
         this.html = `
-            <p> Kalender </p>
+            <div class="pageContent" id="pageContent_Kalender">
+                <h1> Kalender </h1>
+            </div>
+
         `;
     }
 

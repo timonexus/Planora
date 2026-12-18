@@ -1,6 +1,7 @@
 @import url(utils/colors.css);
 @import url(extensions/sidebar.css);
 @import url(extensions/content.css);
+@import url(extensions/defaultPage.css);
 
 * {
     box-sizing: border-box;
