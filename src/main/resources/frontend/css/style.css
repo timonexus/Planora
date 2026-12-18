@@ -1,5 +1,6 @@
 @import url(utils/colors.css);
 @import url(extensions/sidebar.css);
+@import url(extensions/content.css);
 
 * {
     box-sizing: border-box;
@@ -30,4 +31,7 @@ html, body {
 .appContainer{
     height: 100vh;
     width: 100%;
+
+    display: flex;
+    flex-direction: row;
 }

@@ -44,10 +44,10 @@ class Sidebar_TB{
         return template.content.firstElementChild;
     }
 
-    onEnter(){
+    onEnter(nPageManager){
         const navigationContainer = document.getElementById("sidebar_navigationContainer");
-        this.pageManager = new PageManager_TB(navigationContainer);
+        this.navigationManager = new NavigationManager_TB(navigationContainer, nPageManager);
 
-        this.pageManager.fillNavigation();
+        this.navigationManager.fillNavigation();
     }
 }
